@@ -2,7 +2,8 @@
 
 A free, private support app for anyone grieving someone they love.
 
-**Open it:** https://chubaogugua.github.io/perdida/
+**iPhone:** [Pérdida: Grief Support on the App Store](https://apps.apple.com/gb/app/id6849599558) (version 1.1.0)  
+**Web:** https://chubaogugua.github.io/perdida/
 
 Pérdida means "loss". It was founded by Chuba Ogugua and is made by the Kambili team, so that no one has to carry grief alone.
 
