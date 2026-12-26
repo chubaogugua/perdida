@@ -10,6 +10,17 @@
 <meta name="apple-mobile-web-app-title" content="Pérdida">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
+<script src="i18n-core.js"></script>
+<script>
+(function () {
+  var L = ['en', 'ig', 'yo', 'ha', 'es', 'fr', 'pt', 'nl', 'de', 'ar', 'it'], s = null;
+  try { s = localStorage.getItem('perdida.lang'); } catch (e) {}
+  if (!s || L.indexOf(s) < 0) { s = 'en'; var nl = navigator.languages || [navigator.language || 'en'];
+    for (var i = 0; i < nl.length; i++) { var c = String(nl[i]).toLowerCase().split(/[-_]/)[0]; if (L.indexOf(c) >= 0) { s = c; break; } } }
+  window.KLANG = s; document.documentElement.lang = s; if (s === 'ar') document.documentElement.dir = 'rtl';
+  if (s !== 'en') document.write('<script src="lang/' + s + '.js' + (s === 'it' ? '?v=italian-20261226' : ['ig','ha','yo'].indexOf(s) >= 0 ? '?v=readability-review-20261226' : '') + '"><\/script>');
+})();
+</script>
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
@@ -67,6 +78,124 @@ a{color:var(--plum)}
 .homeview{display:flex;gap:4px;padding:4px;margin:0 0 -4px auto;background:var(--card);border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%;box-shadow:0 2px 10px rgba(40,40,30,.05)}.homeview button{border:0;background:none;font:inherit;font-size:.92rem;font-weight:600;color:var(--soft);padding:9px 18px;border-radius:999px;min-height:40px;cursor:pointer;transition:background .3s,color .3s}.homeview button[aria-pressed=true]{background:var(--plum);color:var(--onplum)}
 .askbox{position:fixed;inset:0;z-index:9999;background:rgb(30 30 24/.42);display:grid;place-items:center;padding:24px;animation:askIn .2s ease-out}.askcard{background:var(--card);color:var(--ink);border-radius:26px;padding:24px 22px 18px;width:min(100%,360px);box-shadow:0 20px 50px -10px rgb(30 30 24/.4)}.askcard h2{font:500 1.3rem/1.3 var(--serif);margin:0 0 8px}.askcard p{color:var(--soft);line-height:1.55;margin:0 0 18px}.askbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.askbtns .btn{min-height:50px}@keyframes askIn{from{opacity:0}to{opacity:1}}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* garden: flowers, butterflies, petals and stars on Home */
+.hv .garden{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.hv .garch{position:absolute;left:0;top:0;width:100%;height:auto;opacity:.95}
+.hv .gcl{position:absolute;top:70px;left:-9%;width:36%;max-width:170px;opacity:.9;height:auto;overflow:visible;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 97%);mask-image:linear-gradient(180deg,#000 72%,transparent 97%);transform-origin:30% 100%;animation:gsway 14s ease-in-out infinite}
+.hv .gcl.r{left:auto;right:-9%;transform:scaleX(-1);animation-name:gswayr;animation-delay:-4s}
+@keyframes gsway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.4deg)}}
+@keyframes gswayr{0%,100%{transform:scaleX(-1) rotate(-1.2deg)}50%{transform:scaleX(-1) rotate(1.4deg)}}
+.hv .bf{position:absolute;left:-14%;top:var(--y);animation:bfa var(--t) linear infinite;animation-delay:calc(var(--d) * -1);filter:drop-shadow(0 0 4px rgb(255 240 210/.5));opacity:.85}
+.hv .bf svg{width:100%;height:100%;display:block;transform:rotate(68deg);overflow:visible}
+.hv .bf.f1{animation-name:bfb}.hv .bf.f2{animation-name:bfc}.hv .bf.f3{animation-name:bfd}
+.hv .bf.f2 svg,.hv .bf.f3 svg{transform:rotate(-68deg)}
+.hv .bf .wl,.hv .bf .wr{transform-box:view-box;transform-origin:24px 24px;animation:flap .9s ease-in-out infinite alternate}
+.hv .bf .wr{animation-delay:.02s}
+@keyframes flap{to{transform:scaleX(.28)}}
+@keyframes bfa{0%{left:-14%;transform:translate(0,0)}20%{transform:translate(0,-34px)}45%{transform:translate(0,16px)}70%{transform:translate(0,-26px)}100%{left:110%;transform:translate(0,4px)}}
+@keyframes bfb{0%{left:-14%;transform:translate(0,30px)}30%{transform:translate(0,-20px)}60%{transform:translate(0,28px)}100%{left:110%;transform:translate(0,-30px)}}
+@keyframes bfc{0%{left:110%;transform:translate(0,0)}25%{transform:translate(0,26px)}55%{transform:translate(0,-30px)}80%{transform:translate(0,12px)}100%{left:-14%;transform:translate(0,-6px)}}
+@keyframes bfd{0%{left:110%;transform:translate(0,-24px)}35%{transform:translate(0,22px)}65%{transform:translate(0,-18px)}100%{left:-14%;transform:translate(0,26px)}}
+.hv .pt{position:absolute;top:-4%;width:8px;height:10px;border-radius:70% 0 70% 0;border:1px solid;opacity:0;animation:pfall var(--t) linear infinite;animation-delay:calc(var(--d) * -1)}
+@keyframes pfall{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.95}50%{transform:translate(26px,240px) rotate(200deg)}85%{opacity:.7}100%{transform:translate(-10px,470px) rotate(400deg);opacity:0}}
+.hv .tk{position:absolute;width:var(--s);height:var(--s);background:#FFF6DC;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 4px #FFE9B8);animation:tk 3.6s ease-in-out infinite alternate;animation-delay:calc(var(--d) * -1)}
+@keyframes tk{0%{opacity:.12;transform:scale(.55) rotate(0)}100%{opacity:1;transform:scale(1.1) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){.hv .gcl,.hv .bf,.hv .bf .wl,.hv .bf .wr,.hv .pt,.hv .tk{animation:none}.hv .pt{display:none}}
+
+.hv .veil.onbg.plain{background:linear-gradient(180deg,rgb(0 0 0/.12) 0%,rgb(0 0 0/0) 22%,rgb(0 0 0/.08) 45%,rgb(0 0 0/.38) 72%,rgb(0 0 0/.55) 100%)}
+.bgm{display:flex;flex-direction:column;gap:8px}.bgm button{justify-content:flex-start;text-align:left}
+
+
+/* ---------- Home: First light ---------- */
+.dh{position:relative;isolation:isolate;border-radius:32px;margin:6px -4px 4px;background:linear-gradient(180deg,#FFFDFA 0%,#FCF6F0 60%,#F9F0EA 100%);box-shadow:0 0 0 1px #EFE2D3,0 22px 44px -28px rgb(110 80 110/.45);overflow:hidden;color:#3E3150;padding-bottom:14px}
+.dwin{position:relative;height:250px;overflow:hidden;border-radius:32px 32px 50% 50%/32px 32px 34px 34px;isolation:isolate}
+.dwin .hvbg{position:absolute;inset:0;z-index:-3}.dwin .hvbg img,.dwin .hvbg video{width:100%;height:100%;object-fit:cover;display:block}
+.dskyw{position:absolute;inset:0;z-index:-2}.dskyw svg{width:100%;height:100%;display:block}
+.dskyw.over .bgfill{display:none}.dskyw.only .dcl,.dskyw.only circle{display:none}
+.dwin.pic:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(0 0 0/.18),rgb(0 0 0/0) 35%,rgb(255 250 245/0) 70%,rgb(255 250 245/.35))}
+.dwin .garden{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.dwin .tk{position:absolute;width:var(--s);height:var(--s);background:#E9C98C;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:tk 3.6s ease-in-out infinite alternate;animation-delay:calc(var(--d) * -1)}
+.dwin .bf{position:absolute;left:-14%;top:var(--y);animation:bfa var(--t) linear infinite;animation-delay:calc(var(--d) * -1)}.dwin .bf svg{width:100%;height:100%;display:block;transform:rotate(68deg);overflow:visible}
+.dwin .bf.f1{animation-name:bfb}.dwin .bf .wl,.dwin .bf .wr{transform-box:view-box;transform-origin:24px 24px;animation:flap .9s ease-in-out infinite alternate}
+.dsp{animation:tw 3.8s ease-in-out infinite}
+.dcl{animation:dcl 40s ease-in-out infinite alternate}.dcl.c2{animation-duration:52s;animation-direction:alternate-reverse}.dcl.c3{animation-duration:34s}
+@keyframes dcl{from{transform:translateX(-26px)}to{transform:translateX(30px)}}
+.dhi{position:absolute;left:0;right:0;top:22px;margin:0;text-align:center;font-size:.7rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--dhi)}
+.dwin.pic .dhi{color:#fff;text-shadow:0 1px 8px rgb(0 0 0/.45)}
+.dloc{position:relative;display:flex;justify-content:center;margin-top:-118px;z-index:2}
+.dloc:before{content:"";position:absolute;top:50%;left:50%;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;background:radial-gradient(circle,rgb(255 244 226/.95),rgb(253 226 206/.5) 40%,transparent 70%);z-index:-1;animation:breathe 7s ease-in-out infinite}
+.dring{width:172px;height:172px;border-radius:50%;padding:7px;border:0;cursor:pointer;background:linear-gradient(145deg,#F6E2B8,#D9B77A 40%,#F3DDB0 60%,#C9A15E);box-shadow:0 0 0 5px rgb(255 255 255/.85),0 0 0 6px #EAD3A6,0 18px 36px -14px rgb(120 80 90/.5)}
+.dpic{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#FBF3EA;box-shadow:inset 0 0 0 3px #FFFDF8}
+.dpic img,.dpic video{width:100%;height:100%;object-fit:cover;display:block}
+.dpic img.rest{opacity:.92}
+.dadd{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:5px 11px;border-radius:999px;background:rgb(255 255 255/.92);color:#5E4A6E;font-size:.72rem;font-weight:700;box-shadow:0 4px 12px -6px rgb(0 0 0/.3)}
+.dtext{text-align:center;padding:14px 22px 0}
+.dnm{font-family:'Great Vibes',Fraunces,cursive;font-size:clamp(2.7rem,13vw,3.4rem);line-height:1.05;color:var(--dink);overflow-wrap:anywhere}
+.dyr{font-family:var(--serif);font-size:.95rem;letter-spacing:.08em;color:#A0805A;margin-top:2px}
+.dcap{font-family:var(--serif);font-style:italic;font-size:1.02rem;line-height:1.45;color:var(--dcap);max-width:30ch;margin:8px auto 0}
+.dsep{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 2px}.dsep i{width:70px;height:1px;background:linear-gradient(90deg,transparent,#DCC08E)}.dsep i:last-child{background:linear-gradient(90deg,#DCC08E,transparent)}
+.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:14px 14px 0}
+.dgrid a{color:var(--dink)!important;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;padding:12px 6px;text-align:center;border-radius:20px;background:#FFFFFF;border:1px solid #F0E4D8;box-shadow:0 1px 2px rgb(80 60 80/.04),0 8px 18px -14px rgb(120 90 110/.35);color:#3E3150;text-decoration:none;min-height:88px}
+.dgrid .dt{text-align:center;align-items:center}.dgrid .dt b{font-size:.84rem}.dgrid .dt span{display:none}
+.dgrid .di{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--dib1),var(--dib2));color:var(--dic)}
+.dgrid .di svg,.dwide>svg{width:20px;height:20px}
+.dt{display:flex;flex-direction:column;min-width:0;text-align:left}.dt b{font-size:.92rem;line-height:1.2}.dt span{font-size:.76rem;color:#8B7D90;line-height:1.25}
+.dwide{display:flex;align-items:center;gap:12px;margin:10px 14px 0;padding:14px 16px;border-radius:22px;background:linear-gradient(100deg,var(--dw1),var(--dw2));color:var(--dink);text-decoration:none;border:1px solid #EADDEA}
+.dwide>svg{color:var(--dic);flex:none}.dwide .dt{flex:1}.dwide .ch{width:18px;height:18px;color:#9A88A6}
+.dsw{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;padding:14px 12px 2px}
+.dsw button{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #E6D9CC;cursor:pointer;padding:0;position:relative}
+.dsw button[aria-pressed=true]{box-shadow:0 0 0 2px #B8936A}
+.dsw .bgpick{width:auto;height:30px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;padding:0 12px;background:#fff;color:#5E4A6E;font:inherit;font-size:.78rem;font-weight:700;border:1px solid #E6D9CC;box-shadow:none}
+@media (prefers-reduced-motion:reduce){.dcl,.dsp,.dloc:before,.dwin .bf,.dwin .tk,.dwin .bf .wl,.dwin .bf .wr{animation:none}}
+.dh.night{background:linear-gradient(180deg,var(--db1),var(--db2));color:#F6ECF0;box-shadow:0 0 0 1px rgb(214 182 120/.45),0 0 0 6px var(--bg),0 0 0 7px rgb(214 182 120/.25),0 24px 40px -26px rgb(0 0 0/.6)}
+.dh.night .dnm{text-shadow:0 0 22px rgb(244 210 160/.45),0 2px 6px rgb(0 0 0/.4)}
+.dh.night .dyr{color:#E6C897}
+.dh.night .dsep i{background:linear-gradient(90deg,transparent,#C9A86E)}.dh.night .dsep i:last-child{background:linear-gradient(90deg,#C9A86E,transparent)}
+.dh.night .dgrid a{background:linear-gradient(160deg,rgb(255 255 255/.09),rgb(255 255 255/.03));border:1px solid rgb(232 200 150/.26);box-shadow:inset 0 1px 0 rgb(255 255 255/.06);color:#F6ECF0!important}
+.dh.night .dwide{border-color:rgb(232 200 150/.22);color:#F6ECF0}.dh.night .dt span{color:#C9BBCB}.dh.night .dwide .ch{color:#C9BBCB}
+.dh.night .dsw .bgpick{background:rgb(255 255 255/.08);color:#F6ECF0;border-color:rgb(232 200 150/.3)}.dh.night .dsw button{border-color:rgb(255 255 255/.5);box-shadow:0 0 0 1px rgb(255 255 255/.15)}.dh.night .dsw button[aria-pressed=true]{box-shadow:0 0 0 2px #E6C897}
+.dh.night .dloc:before{background:radial-gradient(circle,rgb(255 236 205/.38),rgb(200 180 240/.18) 40%,transparent 70%)}
+.dh.night .dring{box-shadow:0 0 0 4px rgb(255 240 215/.18),0 0 0 5px rgb(234 211 166/.55),0 0 40px -6px rgb(255 220 170/.45),0 18px 36px -14px rgb(0 0 0/.6)}
+.dh.night .dpic{background:#2A2238}.dh.night .dadd{background:rgb(255 255 255/.14);color:#FBF0E2}
+.dh.night .tk{background:#FFF3D6;filter:drop-shadow(0 0 4px #FFE3A8)}
+.dh.night .dmotes i:before{background:#FFE7B0}
+
+/* First light: arched shape, oval frame, candles, rising stars */
+.dh{border-radius:999px 999px 26px 26px/240px 240px 26px 26px;margin:8px 0 4px;box-shadow:0 0 0 1px rgb(214 182 120/.55),0 0 0 6px var(--bg),0 0 0 7px rgb(214 182 120/.32),0 24px 40px -28px rgb(110 80 110/.45)}
+.dwin{height:330px;border-radius:0;-webkit-mask-image:linear-gradient(180deg,#000 68%,transparent 100%);mask-image:linear-gradient(180deg,#000 68%,transparent 100%)}
+.dhi{top:28px}
+.dtop .ph{margin-top:10px}
+.dloc{margin-top:-262px}
+.dgc{position:absolute;bottom:-2px;z-index:3;pointer-events:none}.dgc.l{left:calc(50% - 128px)}.dgc.r{right:calc(50% - 130px)}
+.dtop{margin-top:-270px;padding:0 16px;z-index:2}
+.dtop .ph{width:min(44%,195px)}
+.dtop .gc{right:-24%;bottom:-4%}.dtop .gc.l{left:-24%}
+.dst{animation:tw 3.4s ease-in-out infinite}
+.dmotes{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.dmotes i{position:absolute;width:6px;height:6px;opacity:0;animation:mote 14s linear infinite}
+.dmotes i:before{content:"";position:absolute;inset:0;background:#EBC57E;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);filter:drop-shadow(0 0 3px rgb(255 214 140/.95))}
+.dmotes i:nth-child(3n){width:9px;height:9px}.dmotes i:nth-child(3n):before{background:#FFFFFF}
+.dgrid,.dwide,.dsw,.dtext{position:relative;z-index:2}
+@media (prefers-reduced-motion:reduce){.dmotes{display:none}.dst{animation:none}}
+
+.dempty{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#FFFDF8,#FBEFE2 60%,#F4DFCB)}
+.dinit{font-family:'Great Vibes',Fraunces,cursive;font-size:5.4rem;line-height:1;color:#C9A15E;text-shadow:0 2px 14px rgb(233 190 120/.45);margin-top:-18px}
+.dcand{margin-top:-30px}
+.dh.night .dempty{background:radial-gradient(circle at 50% 40%,#3A2F4C,#2A2238 65%,#221B30)}.dh.night .dinit{color:#EBCB8E;text-shadow:0 0 20px rgb(255 214 150/.5)}
+.dh.night .bf{filter:drop-shadow(0 0 5px rgb(255 238 205/.95)) drop-shadow(0 0 12px rgb(255 225 180/.55))}
+.dh{--fadebg:#FCF6F0}.dh.night{--fadebg:var(--db1)}
+.dwin.pic:after{background:linear-gradient(180deg,rgb(0 0 0/.2) 0%,rgb(0 0 0/0) 26%,transparent 46%,var(--fadebg) 86%)}
+.dwin.pic{-webkit-mask-image:none;mask-image:none}
+.dsw{padding-top:12px}
+
+html[data-theme=light][data-pal=dawn]{--sosbg:linear-gradient(100deg,#5B4772,#9A6B8E);--bg:#FBF7F3;--card:#FFFDFA;--glow:rgb(248 236 228/.95);--plum:#7E5E92;--plumbg:#F2E9F3;--line:#EFE6DF;--deep:linear-gradient(170deg,#4A3A5E,#8A6A8E);--shadow:0 1px 2px rgb(60 40 70/.05),0 12px 32px -14px rgb(126 94 146/.28)}
+@media (prefers-color-scheme:light){html[data-pal=dawn]:not([data-theme=dark]){--sosbg:linear-gradient(100deg,#5B4772,#9A6B8E);--bg:#FBF7F3;--card:#FFFDFA;--glow:rgb(248 236 228/.95);--plum:#7E5E92;--plumbg:#F2E9F3;--line:#EFE6DF;--deep:linear-gradient(170deg,#4A3A5E,#8A6A8E);--shadow:0 1px 2px rgb(60 40 70/.05),0 12px 32px -14px rgb(126 94 146/.28)}}
+html[data-theme=dark][data-pal=dawn]{--plum:#D7BCE6;--plumbg:#30263A;--sosbg:linear-gradient(100deg,#2E2440,#6E4C78);--deep:linear-gradient(170deg,#2E2440,#6E4C78)}
+.dloc .dlaurel{position:absolute;left:50%;top:50%;width:198px;height:198px;margin:-99px 0 0 -99px;pointer-events:none;z-index:3;overflow:visible;filter:drop-shadow(0 1px 1.5px rgb(0 0 0/.18))}
+[dir=rtl] .bar svg path[d^="M15 5l-7"]{transform:scaleX(-1);transform-origin:center}
+[dir=rtl] .sos svg:last-child,[dir=rtl] .item svg:last-child{transform:scaleX(-1)}
+[dir=rtl] .dyr,[dir=rtl] .yr{direction:ltr;unicode-bidi:isolate}
+.card a[href^="http"],.card a[href^="tel"]{overflow-wrap:anywhere}
 </style>
 
 <script>
@@ -437,6 +566,65 @@ html[data-duo] nav.tabs div{max-width:640px}
 
 <script>
 {
+/* ---------- languages ---------- */
+const LANGS = [['en', 'English'], ['ig', 'Igbo'], ['yo', 'Yorùbá'], ['ha', 'Hausa'], ['es', 'Español'], ['fr', 'Français'], ['pt', 'Português'], ['nl', 'Nederlands'], ['de', 'Deutsch'], ['ar', 'العربية'], ['it', 'Italiano']];
+const LANG_EN = {en: 'English', ig: 'Igbo', yo: 'Yoruba', ha: 'Hausa', es: 'Spanish', fr: 'French', pt: 'Portuguese', ar: 'Arabic', it: 'Italian'};
+const KL = () => window.KLANG || 'en';
+const KLOC = () => KL() === 'en' ? undefined : KL();
+const tr = s => (window.KI18N ? KI18N.tr(s) : s);
+const langChosen = () => { try { return localStorage.getItem('perdida.lang'); } catch (e) { return null; } };
+function setLang(code) { try { if (code) localStorage.setItem('perdida.lang', code); else localStorage.removeItem('perdida.lang'); } catch (e) {} location.reload(); }
+const langChips = () => `<div class="chips" data-noi18n style="justify-content:center">${LANGS.map(([k, n]) => `<button type="button" class="chip" data-setlang="${k}" lang="${k}" aria-pressed="${KL() === k}">${n}</button>`).join('')}</div>`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-setlang]'); if (b && b.dataset.setlang !== KL()) setLang(b.dataset.setlang); });
+// Words that may mean someone wants to end their life or hurt themselves, in Pérdida's other languages.
+// Written without accents; the message is compared without accents too.
+const CRISIS_W = new RegExp([
+  // Spanish
+  'quiero morir', 'me quiero morir', 'quitarme la vida', 'matarme', 'me (quiero|voy a) matar', 'no vale la pena vivir', 'suicid', 'no quiero (seguir )?vivir', 'hacerme dano', 'lastimarme', 'cortarme', 'acabar con todo', 'desaparecer para siempre', 'mejor muert[oa]', 'estar con mi bebe (en el cielo|otra vez|ya)', 'sobredosis', 'tomar(me)? todas las (pastillas|pildoras)',
+  // French
+  'je veux mourir', 'envie de mourir', 'me suicider', 'me tuer', 'en finir', 'mettre fin a (ma vie|mes jours)', 'je ne veux plus vivre', 'plus envie de vivre', 'me faire du mal', 'me blesser', 'me couper', 'disparaitre pour toujours', 'mieux morte?', 'rejoindre mon bebe', 'surdose', 'overdose', 'prendre tous mes (cachets|medicaments)',
+  // Portuguese
+  'quero morrer', 'me matar', 'vou me matar', 'matar-me', 'tirar (a )?minha (propria )?vida', 'nao quero (mais )?viver', 'me machucar', 'me ferir', 'me cortar', 'acabar com tudo', 'desaparecer para sempre', 'melhor morto', 'ficar com (o )?meu bebe', 'tomar todos os (comprimidos|remedios)',
+  // Hausa
+  'kashe kaina', 'kashe kai na', 'ina (so|son) (in|na) mutu', 'ina son mutuwa', 'ba na son rayuwa', 'bana son rayuwa', 'ban son rayuwa', 'cutar da kaina', 'raunata kaina', 'karshen rayuwata', 'gara (in|na) mutu', 'gwamma (in|na) mutu',
+  // Igbo
+  'gbuo onwe m', 'gbue onwe m', 'igbu onwe m', 'gbuo onwe', 'achoro m inwu', 'acho m inwu', 'achoghi m idi ndu', 'achoghi m ndu', 'meru onwe m', 'imeru onwe m', 'ka m nwuo', 'm ga-anwu', 'egbu onwe m', 'm choro inwu',
+  // Yoruba
+  'pa ara mi', 'mo fe ku', 'mo fe lo ku', 'n ko fe wa laaye', 'nko fe wa laaye', 'mi o fe wa laaye', 'emi ko fe wa laaye', 'se ara mi lese', 'gbemi ara mi', 'para eni', 'ki n ku',
+  // Italian: preliminary explicit crisis phrases (not clinical validation)
+  'voglio morire', 'vorrei morire', 'non voglio (piu )?vivere', 'suicid', 'farmi del male', 'togliermi la vita',
+  // Arabic (letters made plain: no vowel marks; أ إ آ as ا; ى as ي; ة as ه)
+  'انتحار', 'انتحر', 'اقتل نفسي', 'اريد ان اموت', 'ابغي اموت', 'بدي موت', 'نفسي اموت', 'لا اريد ان اعيش', 'ما بدي عيش', 'اوذي نفسي', 'ايذاء نفسي', 'اوذي حالي', 'انهي حياتي', 'جرعه زائده', 'الحق بطفلي', 'الحق بابني', 'الحق ببنتي'
+].join('|'), 'i');
+const plainForCrisis = t => String(t).normalize('NFD').replace(/\p{M}/gu, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[’']/g, '').toLowerCase().replace(/\s+/g, ' ');
+
+// Build a sentence from a whole translated pattern. In English the words are exactly as before.
+const trk = k => { let v = (KL() === 'en' ? k : tr(k)).replace(/\u200b/g, ''); if (KL() === 'pt') v = v.replace(/\bde essa pessoa/g, 'dessa pessoa').replace(/\bem essa pessoa/g, 'nessa pessoa'); return v; };
+const trf = (k, v) => trk(k).replace(/\{(\w+)\}/g, (m, x) => v && v[x] !== undefined ? v[x] : m);
+const COMMA = () => KL() === 'ar' ? '، ' : ', ';
+const joinT = a => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(COMMA()) + ' ' + trk('and\u200b') + ' ' + a[a.length - 1];
+// Dates in Hausa, Igbo and Yoruba when the phone has no calendar words for them.
+const KMONTHS = {
+  ha: ['Janairu', 'Faburairu', 'Maris', 'Afirilu', 'Mayu', 'Yuni', 'Yuli', 'Agusta', 'Satumba', 'Oktoba', 'Nuwamba', 'Disamba'],
+  ig: ['Jenụwarị', 'Febrụwarị', 'Maachị', 'Eprel', 'Mee', 'Jun', 'Julaị', 'Ọgọst', 'Septemba', 'Ọktoba', 'Novemba', 'Disemba'],
+  yo: ['Oṣù Kìíní', 'Oṣù Kejì', 'Oṣù Kẹta', 'Oṣù Kẹrin', 'Oṣù Karùn-ún', 'Oṣù Kẹfà', 'Oṣù Keje', 'Oṣù Kẹjọ', 'Oṣù Kẹsàn-án', 'Oṣù Kẹwàá', 'Oṣù Kọkànlá', 'Oṣù Kejìlá']};
+const KMON_SHORT = {
+  ha: ['Jan', 'Fab', 'Mar', 'Afi', 'May', 'Yun', 'Yul', 'Agu', 'Sat', 'Okt', 'Nuw', 'Dis'],
+  ig: ['Jen', 'Feb', 'Maa', 'Epr', 'Mee', 'Jun', 'Jul', 'Ọgọ', 'Sep', 'Ọkt', 'Nov', 'Dis']};
+const KDAYS = {ha: ['Lahadi', 'Litinin', 'Talata', 'Laraba', 'Alhamis', 'Juma’a', 'Asabar'], ig: ['Sọnde', 'Mọnde', 'Tuzde', 'Wenezde', 'Tọzde', 'Fraịde', 'Satọde'], yo: ['Àìkú', 'Ajé', 'Ìṣẹ́gun', 'Ọjọ́rú', 'Ọjọ́bọ̀', 'Ẹtì', 'Àbámẹ́ta']};
+(() => { const L = KL(); if (!KMONTHS[L]) return;
+  try { if (Intl.DateTimeFormat.supportedLocalesOf([L]).length) return; } catch (e) {}
+  const orig = Date.prototype.toLocaleDateString;
+  Date.prototype.toLocaleDateString = function (loc, o) {
+    if (loc !== L) return orig.call(this, loc, o);
+    o = o || {}; const m = o.month === 'short' && KMON_SHORT[L] ? KMON_SHORT[L][this.getMonth()] : KMONTHS[L][this.getMonth()];
+    let t = ((o.day || !o.month ? this.getDate() + ' ' : '') + (o.month || !o.day ? m : '') + (o.year || !o.month ? ' ' + this.getFullYear() : '')).trim();
+    if (o.weekday) t = KDAYS[L][this.getDay()] + ', ' + t;
+    return t; };
+})();
+const lcFirst = t => t ? t.charAt(0).toLocaleLowerCase(KLOC()) + t.slice(1) : t;
+
+
 /* ---------- settings you can change ---------- */
 const CONFIG = {
   // YOUR EMAIL ADDRESS. Both app stores require a way for people to contact you and report content.
@@ -472,7 +660,7 @@ if (!CONFIG.storyEmail) CONFIG.storyEmail = CONFIG.contactEmail;
         const [y, m, d] = String(it.date || '').split('-').map(Number); if (!y) return;
         const tp = String(it.time || '').split(':').map(Number); const appt = String(it.id).startsWith('appt-') && tp.length === 2 && !isNaN(tp[0]);
         const yearly = it.yearly !== false;
-        const rem = appt ? [[-1, `Tomorrow: ${it.label}. Pérdida is here if you need it.`], [0, `In 2 hours: ${it.label}.`]] : [[-1, `Tomorrow is ${it.label}. Go easy on yourself.`], [0, `Today is ${it.label}. Thinking of you today.`]];
+        const rem = appt ? [[-1, trf('Tomorrow: {x}. Pérdida is here if you need it.', {x: trk(it.label)})], [0, trf('In 2 hours: {x}.', {x: trk(it.label)})]] : [[-1, trf('Tomorrow is {x}. Go easy on yourself.', {x: trk(it.label)})], [0, trf('Today is {x}. Thinking of you today.', {x: trk(it.label)})]];
         rem.forEach(([days, text]) => {
           const at = new Date(y, m - 1, d + days, 9, 0);
           if (appt && days === 0) { const t = Math.max(0, tp[0] * 60 + tp[1] - 120); at.setHours(Math.floor(t / 60), t % 60); }
@@ -496,7 +684,9 @@ if (!CONFIG.storyEmail) CONFIG.storyEmail = CONFIG.contactEmail;
     window.PERDIDA_ANDROID = true;
   } catch (e) {}
 })();
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.2.0';
+if (window.KI18N) KI18N.translateTree(document.body);
+try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { try { if (!location.hash || location.hash === '#home') renderHome(); } catch (e) {} }); } catch (e) {}
 const reportHref = (what, title) => CONFIG.contactEmail ? `mailto:${CONFIG.contactEmail}?subject=${encodeURIComponent('A concern about a Pérdida ' + what)}&body=${encodeURIComponent(what[0].toUpperCase() + what.slice(1) + ': ' + title + '\n\nMy concern:\n')}` : '';
 const NATIVE = window.PERDIDA_NATIVE === 'ios' || !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
 /* ---------- content: help where you live (checked December 2026) ---------- */
@@ -591,24 +781,31 @@ WORLD.forEach(([k, name, region, ems, crisis = []]) => {
 });
 const C_ALIAS = {GB:'uk england scotland wales northern ireland britain great britain', US:'usa america united states of america', AE:'uae dubai abu dhabi emirates', NL:'holland', CI:'ivory coast cote divoire', CD:'drc congo kinshasa democratic republic', CG:'congo brazzaville republic of the congo', TR:'turkey turkiye', CZ:'czech republic', SZ:'swaziland', MM:'burma', CV:'cape verde', KR:'korea south korea', TL:'east timor', MK:'macedonia', VA:'vatican holy see', RU:'russian federation', IR:'persia', LA:'lao', BS:'the bahamas', GM:'the gambia', PS:'west bank gaza', TW:'republic of china', HK:'hongkong', NZ:'aotearoa', XX:'other somewhere else not listed'};
 const fold = t => String(t || '').normalize('NFD').replace(/[̀-ͯ’']/g, '').toLowerCase();
+// Keep the selected country's display label in the chosen language, while saving its ISO code.
+const nigerianLocale = () => ['ig','ha','yo'].includes(KL());
+const countryLabel = n => nigerianLocale() ? trk(n) : n;
+const countryFold = n => {
+  const t = fold(n);
+  return nigerianLocale() ? t.replace(/[ƙɗɓ]/g, x => ({'ƙ':'k','ɗ':'d','ɓ':'b'})[x]) : t;
+};
 function countrySearch(selId, label, cur) {
-  const nm = cur && COUNTRIES[cur] ? COUNTRIES[cur].name : '';
+  const nm = cur && COUNTRIES[cur] ? countryLabel(COUNTRIES[cur].name) : '';
   return `<div class="cpick" data-cpick="${selId}"><label class="f" style="margin:0" for="${selId}Q">${label || 'Your country'}</label><span class="cpbox"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="cpmag"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input class="in" type="search" id="${selId}Q" value="${esc(nm)}" placeholder="Type or scroll to find your country" autocomplete="off" autocapitalize="words" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="${selId}R"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" class="cpchev"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><div id="${selId}R" class="cplist" role="listbox" hidden></div></div>`;
 }
 function bindCountrySearch(root, selId) {
   const q = root.querySelector('#' + selId + 'Q'), out = root.querySelector('#' + selId + 'R'), sel = root.querySelector('#' + selId);
   if (!q || !out || !sel) return;
-  const wrap = q.closest('.cpick'); const nameOf = () => (COUNTRIES[sel.value] || {}).name || '';
+  const wrap = q.closest('.cpick'); const nameOf = () => countryLabel((COUNTRIES[sel.value] || {}).name || '');
   let typed = false;
   const draw = () => {
-    const v = typed ? fold(q.value).trim() : '';
+    const v = typed ? countryFold(q.value).trim() : '';
     let hits;
-    if (!v) hits = Object.entries(COUNTRIES).filter(([k]) => k !== 'XX').sort((a, b) => a[1].name.localeCompare(b[1].name)).concat([['XX', COUNTRIES.XX]]).map(x => [x[0], x[1], 0]);
+    if (!v) hits = Object.entries(COUNTRIES).filter(([k]) => k !== 'XX').sort((a, b) => trk(a[1].name).localeCompare(trk(b[1].name), KLOC())).concat([['XX', COUNTRIES.XX]]).map(x => [x[0], x[1], 0]);
     else hits = Object.entries(COUNTRIES).map(([k, c]) => {
-      const n = fold(c.name), al = fold(C_ALIAS[k] || ''), code = k.toLowerCase();
-      const score = n.startsWith(v) ? 0 : n.split(/[\s(-]+/).some(w => w.startsWith(v)) ? 1 : al.split(' ').some(w => w.startsWith(v)) || al.includes(v) ? 2 : n.includes(v) ? 3 : code === v ? 2 : 9;
+      const n = countryFold(c.name), al = countryFold(C_ALIAS[k] || ''), code = k.toLowerCase(), ln = countryFold(countryLabel(c.name));
+      const score = n.startsWith(v) || ln.startsWith(v) ? 0 : n.split(/[\s(-]+/).some(w => w.startsWith(v)) || ln.split(/[\s(-]+/).some(w => w.startsWith(v)) ? 1 : al.split(' ').some(w => w.startsWith(v)) || al.includes(v) ? 2 : n.includes(v) || ln.includes(v) ? 3 : code === v ? 2 : 9;
       return [k, c, score];
-    }).filter(x => x[2] < 9).sort((a, b) => a[2] - b[2] || a[1].name.localeCompare(b[1].name));
+    }).filter(x => x[2] < 9).sort((a, b) => a[2] - b[2] || trk(a[1].name).localeCompare(trk(b[1].name), KLOC()));
     out.innerHTML = hits.length ? hits.map(([k, c]) => `<button type="button" class="cpopt${k === sel.value ? ' on' : ''}" role="option" aria-selected="${k === sel.value}" data-pickc="${k}"><b>${esc(k === 'XX' ? c.name + ', or I’d rather not say' : c.name)}</b><span>${k === sel.value ? '✓' : esc(REGIONS[c.region] || '')}</span></button>`).join('')
       : `<p class="sub" style="padding:12px 14px">No country found with that name. Try another spelling, or choose “${esc(COUNTRIES.XX.name)}”.</p>`;
     out.querySelectorAll('[data-pickc]').forEach(b => b.onclick = () => pick(b.dataset.pickc));
@@ -625,7 +822,7 @@ function bindCountrySearch(root, selId) {
   const outside = e => { if (!document.body.contains(wrap)) return document.removeEventListener('pointerdown', outside, true); if (!wrap.contains(e.target) && !out.hidden) close(); };
   document.addEventListener('pointerdown', outside, true);
 }
-const countryOptions = sel => `${Object.entries(REGIONS).map(([r, rn]) => `<optgroup label="${rn}">${Object.entries(COUNTRIES).filter(([k, v]) => v.region === r).sort((a, b) => a[1].name.localeCompare(b[1].name)).map(([k, v]) => `<option value="${k}" ${sel === k ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</optgroup>`).join('')}<option value="XX" ${sel === 'XX' ? 'selected' : ''}>${esc(COUNTRIES.XX.name)}</option>`;
+const countryOptions = sel => `${Object.entries(REGIONS).map(([r, rn]) => `<optgroup label="${esc(countryLabel(rn))}">${Object.entries(COUNTRIES).filter(([k, v]) => v.region === r).sort((a, b) => trk(a[1].name).localeCompare(trk(b[1].name), KLOC())).map(([k, v]) => `<option value="${k}" ${sel === k ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</optgroup>`).join('')}<option value="XX" ${sel === 'XX' ? 'selected' : ''}>${esc(COUNTRIES.XX.name)}</option>`;
 
 /* ---------- extra national lines, checked on Find a Helpline, December 2026 ---------- */
 if (COUNTRIES.CO) COUNTRIES.CO.crisis.unshift({n:'Línea 106 Nacional de Salud Mental', p:'106', d:'National mental health line, free to call.'});
@@ -656,7 +853,9 @@ const GROUP_WORDS = {parent:'a parent', sibling:'a brother or sister', partner:'
 const ROLES = {parent:'Lost a parent', sibling:'Lost a sibling', partner:'Lost a partner', child:'Lost a child', grandparent:'Lost a grandparent', family:'Lost a family member', friend:'Lost a friend', other:'Grieving'};
 const emWhere = () => 'your local emergency number';
 const placeName = () => (S.profile.country === 'XX' || !COUNTRIES[S.profile.country]) ? 'where you are' : C().name;
-const joinNames = a => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+let REL_SET = null;
+const relWord = x => { if (!REL_SET) { REL_SET = new Set(['Someone you love', 'someone I love', 'the person you lost']); try { Object.values(RELS).forEach(r => { const y = momify(r[2]); REL_SET.add(y); REL_SET.add(y.replace(/^your /, 'my ')); REL_SET.add(y.replace(/^your/, 'Your')); REL_SET.add(momify(r[0]).replace(/^(My|A|An) /, '').replace(/^./, c => c.toUpperCase())); }); } catch (e) {} } return REL_SET.has(x) ? trk(x) : x; };
+const joinNames = a => { a = a.map(relWord); return a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' ' + trk('and') + ' ' + a[a.length - 1]; };
 function people() { return (S.profile.people || []).filter(p => p && p.id); }
 const TITLE_RELS = new Set(['mother','father','stepmother','stepfather','grandmother','grandfather','aunt','uncle','auntuncle']);
 const PET_RELS = new Set(['wife','husband','partner']);
@@ -849,6 +1048,7 @@ const ARTICLES = {}; GUIDE.forEach(g => g.items.forEach(a => ARTICLES[a.id] = a)
 /* ---------- illustrated headers: a night sky, with a gold moon and twinkling stars ---------- */
 // [top of the sky, middle, horizon glow]
 const SKIES = {
+  dawn:{home:['#2B2250','#5B4B8A','#E9C6C6'], stories:['#3A2346','#8A4F7D','#EDBBA6'], help:['#2A2846','#6A5A8A','#E2C8D8'], guide:['#3A2A40','#8A5A6B','#F2CFA4'], memories:['#1A1430','#4A3A6E','#C9A6C8'], journal:['#23244A','#565C92','#C3C7EA'], family:['#2E2246','#6E527E','#EBC8BC'], welcome:['#1E1838','#4E3E76','#E2BFCF']},
   navy:{home:['#0B1630','#24426F','#D9B873'], stories:['#141A3A','#3D4878','#E2C49A'], help:['#0C1C33','#2C5174','#C3D3DF'], guide:['#121D38','#38507C','#E8CE98'],
     memories:['#060D20','#182C55','#B8944C'], journal:['#0F1A38','#304677','#C7CFEA'], family:['#141B38','#3A4C7C','#E6C9A2'], welcome:['#07102A','#1D3A6C','#D6B26A']},
   lavender:{home:['#2B2250','#5B4B8A','#D5B3D8'], stories:['#3A2346','#8A4F7D','#EDBBA6'], help:['#14363B','#3F6E6A','#B4DACF'], guide:['#3A2A40','#8A5A6B','#F2CFA4'], memories:['#100D26','#2E2660','#7563B0'], journal:['#23244A','#565C92','#C3C7EA'], welcome:['#120E2C','#3B3070','#B79FD6']},
@@ -858,11 +1058,12 @@ const SKIES = {
   sand:{home:['#2C2620','#6E5E48','#E8D7BC'], help:['#26292A','#5E6A66','#DCDCCF'], memories:['#1C1814','#4A3E31','#B89B72'], welcome:['#221D18','#5E4F3C','#E4CFAE']}
 };
 const isDark = () => { const t = document.documentElement.dataset.theme; return t === 'dark' || (t !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); };
-const PALS = [['navy','Navy and gold'],['lavender','Lavender'],['mauve','Mauve'],['blush','Rose'],['sage','Sage'],['sand','Linen']];
-const PAL_SW = {navy:['#1F3A63','#F7F4EE','#D9B873'], lavender:['#5B4B8A','#F7F2F8','#D5B3D8'], mauve:['#80506F','#F8F2F4','#E6C6D4'], blush:['#9C4F63','#FBF4F1','#F3C6B4'], sage:['#4A7259','#F4F2EA','#CBDFC3'], sand:['#7A5E3A','#F5EEE3','#E8D7BC']};
-const PAL_D = {navy:'Deep navy with warm gold, like the hour before sunrise', lavender:'Lavender, like evening light', mauve:'Dusky mauve, warm and soft', blush:'Rose, like first light', sage:'Sage, like a garden after rain', sand:'Warm linen and oat'};
-const palKey = v => PAL_SW[v] ? v : 'navy';
+const PALS = [['dawn','First light'],['navy','Navy and gold'],['lavender','Lavender'],['mauve','Mauve'],['blush','Rose'],['sage','Sage'],['sand','Linen']];
+const PAL_SW = {dawn:['#9A6B8E','#FBF7F3','#F6D9C4'], navy:['#1F3A63','#F7F4EE','#D9B873'], lavender:['#5B4B8A','#F7F2F8','#D5B3D8'], mauve:['#80506F','#F8F2F4','#E6C6D4'], blush:['#9C4F63','#FBF4F1','#F3C6B4'], sage:['#4A7259','#F4F2EA','#CBDFC3'], sand:['#7A5E3A','#F5EEE3','#E8D7BC']};
+const PAL_D = {dawn:'Soft morning light in pearl, blush and gold', navy:'Deep navy with warm gold, like the hour before sunrise', lavender:'Lavender, like evening light', mauve:'Dusky mauve, warm and soft', blush:'Rose, like first light', sage:'Sage, like a garden after rain', sand:'Warm linen and oat'};
+const palKey = v => PAL_SW[v] ? v : 'dawn';
 function applyPal(force) { if (S && S.profile && !S.profile.lookSet) { S.profile.look = 'light'; S.profile.lookSet = true; }
+  if (S && S.profile && !S.profile.dawnV) { if (!S.profile.pal_ || S.profile.pal_ === 'navy') S.profile.pal_ = 'dawn'; S.profile.dawnV = 1; }
   const look = (S && S.profile && S.profile.look) || 'light'; if (look === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = look;
   const v = palKey(force || (S && S.profile && S.profile.pal_)); if (v === 'navy') delete document.documentElement.dataset.pal; else document.documentElement.dataset.pal = v;
   const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = PAL_SW[v][0]; }
@@ -874,7 +1075,7 @@ function palPicker(cur) {
     ${cur === k ? '<span style="color:var(--plum);font-weight:800">✓</span>' : ''}</button>`; }).join('')}</div>`;
 }
 function sky(v) {
-  const pk = palKey(document.documentElement.dataset.pal || 'navy'), set = SKIES[pk], c = set[v] || set.home;
+  const pk = palKey(document.documentElement.dataset.pal || 'navy'), set = (SKIES[pk] || SKIES.navy), c = set[v] || set.home;
   let seed = v.length * 97 + v.charCodeAt(0); const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
   let stars = '';
   for (let i = 0; i < 14; i++) { const x = rnd() * 400, y = rnd() * 70, r = .6 + rnd() * 1;
@@ -926,14 +1127,14 @@ const pad = n => String(n).padStart(2,'0');
 const ymd = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today = () => ymd(new Date());
 const parseYmd = s => { const [y,m,d] = String(s).split('-').map(Number); return new Date(y, (m||1)-1, d||1); };
-const nice = s => { try { return parseYmd(s).toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}); } catch(e){ return s; } };
-const niceTs = t => new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+const nice = s => { try { return parseYmd(s).toLocaleDateString(KLOC(),{day:'numeric',month:'long',year:'numeric'}); } catch(e){ return s; } };
+const niceTs = t => new Date(t).toLocaleDateString(KLOC(),{day:'numeric',month:'short',year:'numeric'});
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
 const telHref = p => 'tel:' + String(p).replace(/[^0-9+*]/g,'');
 
 /* ---------- state + storage ---------- */
 const LK = 'perdida.v1';
-const DEF = {care:{}, onboarded:false, age:'', country:'XX', people:[], size:'m', done:{}, pal_:'navy', look:'light'};
+const DEF = {care:{}, onboarded:false, age:'', country:'XX', people:[], size:'m', done:{}, pal_:'dawn', look:'light'};
 let S = {profile:{...DEF}, entries:[], checkins:[], photos:[], dates:[], appts:[], drafts:[]};
 try { const raw = localStorage.getItem(LK); if (raw) { const o = JSON.parse(raw); S = {...S, ...o, profile:{...DEF, ...(o.profile||{})}}; } } catch(e) {}
 const saveLocal = () => { try { localStorage.setItem(LK, JSON.stringify(S)); } catch(e) {} };
@@ -1069,7 +1270,7 @@ const C = () => COUNTRIES[S.profile.country] || COUNTRIES.XX;
 /* ---------- onboarding ---------- */
 function freshOb() {
   const ps = people();
-  return {step:0, pal:S.profile.pal_ || 'navy', age:S.profile.age || '', country:S.profile.onboarded ? S.profile.country : guessCountry(),
+  return {step:0, pal:S.profile.pal_ || 'dawn', age:S.profile.age || '', country:S.profile.onboarded ? S.profile.country : guessCountry(),
     rels:[...new Set(ps.map(p => p.rel))], names:Object.fromEntries(ps.map(p => [p.rel, p.name || ''])), hows:Object.fromEntries(ps.map(p => [p.rel, p.how || ''])), baby:false};
 }
 let ob = null;
@@ -1112,6 +1313,7 @@ function renderOnboarding() {
     () => `<div class="stack" style="padding-top:6px">${hero('welcome', 'Welcome to Pérdida', 'Whoever you’ve lost, and however you’re feeling today, you belong here. This is a private space that’s yours, made with care for people who are missing someone.', '', 0)}
       <div class="card stack" style="gap:10px"><p>Inside, you’ll find:</p><ul style="margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;color:var(--soft)"><li>A place to remember everyone you’ve lost</li><li>People to call where you live, at any hour</li><li>Clear guidance on grief, and on what happens after a death</li><li>A companion to talk things through</li><li>Space to write, breathe and go at your own pace</li></ul></div>
       <p class="sub">What you write never leaves this phone.</p>
+      <div class="card stack" style="gap:8px"><b>Language</b>${langChips()}</div>
       <button class="btn wide" data-ob="next">Start</button></div>`,
     () => `<div class="stack" style="padding-top:24px">${stepT(1)}<h1 class="h1">First, a little about you</h1><p class="lede">This helps Pérdida show you the right support. You can change it any time.</p>
       <div class="list">${[['adult','I’m 18 or over'],['teen','I’m under 18'],['unsaid','I’d rather not say']].map(([k, l]) => `<button class="chip" style="text-align:left;border-radius:16px;padding:14px 16px" aria-pressed="${ob.age === k}" data-age="${k}">${l}</button>`).join('')}</div>
@@ -1159,7 +1361,7 @@ function renderOnboarding() {
     ob.rels.forEach(k => { const ex = list.find(p => p.rel === k);
       if (ex) { ex.name = ob.names[k] || ex.name || ''; if (ob.hows[k]) ex.how = ob.hows[k]; }
       else list.push({id: uid(), rel: k, name: ob.names[k] || '', how: ob.hows[k] || '', born: '', died: '', photo: ''}); });
-    Object.assign(S.profile, {onboarded:true, age:ob.age || 'adult', country:ob.country, pal_:ob.pal || 'navy', people:list});
+    Object.assign(S.profile, {onboarded:true, age:ob.age || 'adult', country:ob.country, pal_:ob.pal || 'dawn', people:list});
     saveProfile(); document.body.classList.remove('ob'); ob = null; location.hash = '#home'; route();
   });
 }
@@ -1226,7 +1428,7 @@ function candleArt(lit, w) {
 function plaqueName() {
   const ps = people(); if (!ps.length) return '';
   const nm = p => (PET_RELS.has(p.rel) && p.pet) ? p.pet : (p.name && !TITLE_RELS.has(p.rel)) ? p.name : relLabel(p.rel).replace(/^(My|A|An) /, '').replace(/^./, c => c.toUpperCase());
-  return ps.length === 1 ? nm(ps[0]) : (l => l.length > 1 ? l.slice(0, -1).join(', ') + ' & ' + l[l.length - 1] : l[0])(ps.slice(0, 3).map(nm));
+  return ps.length === 1 ? relWord(nm(ps[0])) : (l => l.length > 1 ? l.slice(0, -1).join(', ') + ' & ' + l[l.length - 1] : l[0])(ps.slice(0, 3).map(nm).map(relWord));
 }
 function plaqueYears() {
   const ps = people(); if (ps.length !== 1) return '';
@@ -1285,7 +1487,162 @@ function laurelSVG() {
   branch(168, 98); branch(12, 82);
   return `<svg class="laurel" viewBox="-14 -14 228 280" aria-hidden="true">${out.join('')}</svg>`;
 }
+function gardenLayer() {
+  let seed = 7; const r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const PET = [['#FFFBF3', '#E8D9BE'], ['#F6E3E0', '#D9B3AE'], ['#FFF6E6', '#E3C99B'], ['#FFFBF3', '#E8D9BE'], ['#F6E3E0', '#D9B3AE'], ['#FFF6E6', '#E3C99B']];
+  const bloom = (x, y, s, c, rot) => {
+    const [l, d] = PET[c % PET.length]; let p = '';
+    for (let i = 0; i < 5; i++) p += `<ellipse cx="0" cy="${-5.2 * s}" rx="${3.4 * s}" ry="${5.6 * s}" transform="rotate(${i * 72})" fill="url(#gp${c % PET.length})" stroke="${d}" stroke-width=".4" opacity=".96"/>`;
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)})" class="gb" style="animation-delay:${(r() * 6).toFixed(1)}s">${p}<circle r="${2.3 * s}" fill="#F6D58C"/><circle r="${1.1 * s}" fill="#E2A85C"/>${[0, 1, 2, 3, 4].map(i => `<circle cx="${(Math.cos(i * 1.256) * 1.7 * s).toFixed(2)}" cy="${(Math.sin(i * 1.256) * 1.7 * s).toFixed(2)}" r="${.35 * s}" fill="#FFF3D0"/>`).join('')}</g>`;
+  };
+  const bud = (x, y, c) => `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="2.2" ry="3.4" fill="${PET[c % PET.length][1]}" opacity=".9"/>`;
+  const leaf = (x, y, a, s) => `<path d="M0 0C${4 * s} ${-3 * s} ${9 * s} ${-2 * s} ${12 * s} 0C${9 * s} ${2 * s} ${4 * s} ${3 * s} 0 0Z" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})" fill="#A9C9B4" opacity=".85"/>`;
+  const defs = `<defs>${PET.map(([l, d], i) => `<radialGradient id="gp${i}" cx=".5" cy=".85" r=".9"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="${l}"/><stop offset="1" stop-color="${d}"/></radialGradient>`).join('')}<filter id="gglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  // a cluster of stems and blossoms rising from one bottom corner
+  const cluster = side => {
+    let s = '';
+    for (let i = 0; i < 5; i++) {
+      const bx = 10 + r() * 50, h = 50 + r() * 70, tx = bx + (r() - .3) * 40, ty = 260 - h, cx = bx + (r() - .5) * 30;
+      s += `<path d="M${bx.toFixed(1)} 262Q${cx.toFixed(1)} ${(260 - h / 2).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}" stroke="#9DB3A4" stroke-width="1.1" fill="none" opacity=".85"/>`;
+      s += leaf(bx + (cx - bx) * .5, 262 - h * .35, -40 - r() * 40, .8 + r() * .5) + leaf(bx + (cx - bx) * .6, 262 - h * .55, 200 + r() * 40, .7 + r() * .4);
+      s += bloom(tx, ty, .9 + r() * .9, Math.floor(r() * 6), r() * 70);
+      if (r() > .7) s += bloom(tx + (r() - .5) * 22, ty + 14 + r() * 20, .6 + r() * .5, Math.floor(r() * 6), r() * 70);
+      if (r() > .5) s += bud(tx + (r() - .5) * 16, ty - 8 - r() * 6, Math.floor(r() * 6));
+    }
+    for (let i = 0; i < 8; i++) s += `<circle cx="${(r() * 80).toFixed(1)}" cy="${(170 + r() * 90).toFixed(1)}" r="${(1 + r() * 1.6).toFixed(1)}" fill="#FFFDF6" opacity="${(.6 + r() * .4).toFixed(2)}"/>`;
+    return `<svg class="gcl ${side}" viewBox="-30 -10 170 272" aria-hidden="true">${defs}<g filter="url(#gglow)">${s}</g></svg>`;
+  };
+  // tiny blossoms along the arch
+  let arch = '';
+  for (let i = 0; i <= 22; i++) { const a = Math.PI * (1 - i / 22), x = 200 + Math.cos(a) * 184, y = 262 - Math.sin(a) * 248;
+    arch += i % 2 ? '' : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="1.3" fill="#F3E2B8" opacity=".8"/>`; }
+  const archSvg = `<svg class="garch" viewBox="0 0 400 270" preserveAspectRatio="xMidYMin meet" aria-hidden="true">${defs}<path d="M16 262A184 248 0 0 1 384 262" fill="none" stroke="#E6CF9C" stroke-width=".8" opacity=".5"/>${arch}</svg>`;
+  // butterflies
+  const BF = [['#FFF8EA', '#D9BE8A'], ['#F7E6E2', '#C9A29C']];
+  const fly = Array.from({length: 2}, (_, k) => { const [l, d] = BF[k % BF.length], w = 13 + k * 2;
+    const wing = `<path d="M0 0C-6 -12 -20 -16 -21 -6C-22 2 -10 4 0 1Z" fill="url(#bw${k})" stroke="${d}" stroke-width=".6"/><path d="M0 1C-8 4 -16 12 -11 16C-7 19 -2 10 0 3Z" fill="url(#bw${k})" stroke="${d}" stroke-width=".6" opacity=".92"/><circle cx="-12" cy="-6" r="1.6" fill="#fff" opacity=".8"/>`;
+    return `<i class="bf f${k % 4}" style="--d:${(k * 3.3).toFixed(1)}s;--t:${34 + k * 9}s;--y:${12 + k * 16}%;width:${w * 2}px;height:${w * 2}px"><svg viewBox="-24 -24 48 48" aria-hidden="true"><defs><radialGradient id="bw${k}" cx=".2" cy=".3" r="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="${l}"/><stop offset="1" stop-color="${d}"/></radialGradient></defs><g class="wl">${wing}</g><g class="wr"><g transform="scale(-1 1)">${wing}</g></g><ellipse rx="1.4" ry="7" cy="2" fill="#6B5B7A"/><path d="M-.5 -4.5C-2 -9 -4 -11 -5 -11M.5 -4.5C2 -9 4 -11 5 -11" stroke="#6B5B7A" stroke-width=".6" fill="none"/></svg></i>`; }).join('');
+  // falling petals and many little stars
+  const petals = Array.from({length: 0}, (_, k) => `<i class="pt" style="left:${(k * 29 + 5) % 96}%;--d:${(k * 1.9) % 16}s;--t:${13 + (k * 3) % 9}s;background:${PET[k % 6][0]};border-color:${PET[k % 6][1]}"></i>`).join('');
+  const twk = Array.from({length: 60}, (_, k) => `<i class="tk" style="left:${(r() * 98).toFixed(1)}%;top:${(r() * 70).toFixed(1)}%;--d:${(r() * 5).toFixed(1)}s;--s:${(3 + r() * 4).toFixed(1)}px"></i>`).join('');
+  return `<div class="garden" aria-hidden="true">${twk}${fly}</div>`;
+}
+
+/* ---------- Home: aurora at dusk over still water ---------- */
+
+const DAWN_C = {
+  dawn:{sky:['#C9D3EC','#E4DDF0','#F6E1E6','#FCEBDA'], ink:'#4A3A5E', cap:'#7A6884', ib:['#F8E6EA','#FBEBDC'], ic:'#9A6B7E', wd:['#EFE4F7','#F9E5DA'], hi:'#6E5A80'},
+  navy:{sky:['#C8D3E8','#DCE0EE','#F1E6DA','#FAEBD0'], ink:'#22385E', cap:'#5E6E8A', ib:['#E6ECF6','#F8EEDC'], ic:'#B08A45', wd:['#E2E8F4','#F8EBD6'], hi:'#3E5478'},
+  lavender:{sky:['#D2CDEE','#E3DAF3','#F1E3F2','#FAEEF0'], ink:'#46386E', cap:'#76689A', ib:['#EEE8F8','#F6EAF3'], ic:'#7E68A8', wd:['#EAE3F7','#F5E9F2'], hi:'#615384'},
+  mauve:{sky:['#E3D3E2','#EEDDE6','#F6E5E6','#FCEEE6'], ink:'#5A3550', cap:'#8A6A80', ib:['#F5E6EF','#FAEEE8'], ic:'#A0688E', wd:['#F2E2EC','#FBECE4'], hi:'#7A5070'},
+  blush:{sky:['#F0D3DC','#F6DEE0','#FAE6E1','#FDEFE4'], ink:'#653B4E', cap:'#946B7A', ib:['#FBE6EA','#FCEEE4'], ic:'#B06A80', wd:['#F8E1E6','#FCEDE2'], hi:'#8A5468'},
+  sage:{sky:['#D2E4D9','#E2EDE2','#EFF1E4','#F8F2E6'], ink:'#3C5646', cap:'#6D8574', ib:['#E6F1E9','#F3F1E3'], ic:'#5E8A6E', wd:['#E3EFE6','#F4F0E2'], hi:'#527060'},
+  sand:{sky:['#E3DCCF','#EFE6D8','#F6ECDD','#FCF2E2'], ink:'#4E3E2A', cap:'#7E6C56', ib:['#F4ECDF','#FAF0E2'], ic:'#A6844E', wd:['#F1E8DA','#FAEEDD'], hi:'#6E5A40'}
+};
+const DAWN_N = {
+  dawn:{sky:['#121230','#262250','#47305F','#6E4766'], body:['#231C35','#1A1528'], ib:['#3A2E4E','#4A3346'], ic:'#F1D3A8', wd:['#3A2E52','#553A4E']},
+  navy:{sky:['#0B1630','#1A2E55','#2C4570','#4A5A80'], body:['#111C33','#0B1426'], ib:['#1E3254','#33354A'], ic:'#E8CC8E', wd:['#1D3152','#3A3A4E']},
+  lavender:{sky:['#14112E','#251E4E','#3A2C66','#57427A'], body:['#1E1832','#161226'], ib:['#33295A','#3E2E54'], ic:'#DCCBF5', wd:['#30285A','#45325A']},
+  mauve:{sky:['#1A1020','#30203A','#4E3050','#704860'], body:['#231628','#1A1020'], ib:['#40283E','#4A3040'], ic:'#EBC6DA', wd:['#402A40','#563648']},
+  blush:{sky:['#1C1226','#33203E','#55304E','#7A4558'], body:['#26182A','#1C1220'], ib:['#45283E','#4E3038'], ic:'#F4C6CF', wd:['#45283E','#5A3438']},
+  sage:{sky:['#0E1A1A','#18302C','#264438','#3F5A48'], body:['#142220','#0F1918'], ib:['#22403A','#2E4236'], ic:'#C9E6D2', wd:['#1F3C34','#34483A']},
+  sand:{sky:['#1A1612','#2E2620','#4A3C30','#6A5640'], body:['#221D18','#18140F'], ib:['#3A3026','#45382A'], ic:'#E8D2A8', wd:['#3A3026','#4E4030']}
+};
+const isNightLook = () => { const th = document.documentElement.dataset.theme; return th === 'dark' || (!th && matchMedia('(prefers-color-scheme: dark)').matches); };
+const dawnC = () => { const k = palKey(S.profile.pal_), c = DAWN_C[k] || DAWN_C.dawn; return isNightLook() ? Object.assign({}, c, DAWN_N[k] || DAWN_N.dawn, {night: true, ink: '#FBF0E2', cap: '#DCCFE0', hi: '#EED6AE'}) : c; };
+function dawnSky() {
+  const C = dawnC();
+  let seed = 23; const r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  let sp = '';
+  for (let i = 0; i < 90; i++) { const x = r() * 400, y = r() * 250, rr = .5 + r() * 1.3;
+    sp += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(2)}" fill="${i % 2 || C.night ? '#FFFFFF' : '#E9C886'}" opacity="${(.5 + r() * .5).toFixed(2)}" class="dst"${i % 3 === 0 ? ` style="animation-delay:${(r() * 3).toFixed(1)}s"` : ''}/>`; }
+  for (let i = 0; i < 44; i++) { const x = r() * 400, y = 10 + r() * 230, s = 1.2 + r() * 2.6;
+    sp += `<path d="M${x.toFixed(1)} ${(y - s).toFixed(1)}l${(s * .28).toFixed(2)} ${(s * .72).toFixed(2)} ${(s * .72).toFixed(2)} ${(s * .28).toFixed(2)}-${(s * .72).toFixed(2)} ${(s * .28).toFixed(2)}-${(s * .28).toFixed(2)} ${(s * .72).toFixed(2)}-${(s * .28).toFixed(2)}-${(s * .72).toFixed(2)}-${(s * .72).toFixed(2)}-${(s * .28).toFixed(2)} ${(s * .72).toFixed(2)}-${(s * .28).toFixed(2)}z" fill="${i % 3 ? '#FFFFFF' : '#F3D9A4'}" class="dsp" style="animation-delay:${(r() * 5).toFixed(1)}s"/>`; }
+  return `<svg class="dsky" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>
+    <linearGradient id="dw-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${C.sky[0]}"/><stop offset=".38" stop-color="${C.sky[1]}"/><stop offset=".68" stop-color="${C.sky[2]}"/><stop offset="1" stop-color="${C.sky[3]}"/></linearGradient>
+    <radialGradient id="dw-sun" cx=".5" cy=".5" r=".5">${C.night ? '<stop offset="0" stop-color="#E9E2FF" stop-opacity=".55"/><stop offset=".35" stop-color="#C9B8EE" stop-opacity=".25"/><stop offset="1" stop-color="#C9B8EE" stop-opacity="0"/>' : '<stop offset="0" stop-color="#FFF8EC"/><stop offset=".3" stop-color="#FFEBD0" stop-opacity=".85"/><stop offset="1" stop-color="#FDE3C8" stop-opacity="0"/>'}</radialGradient><radialGradient id="dw-mh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6E6" stop-opacity=".5"/><stop offset="1" stop-color="#FFF6E6" stop-opacity="0"/></radialGradient>
+    <filter id="dw-cl" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+    <mask id="dw-m"><rect width="400" height="300" fill="#fff"/><circle cx="347" cy="50" r="15" fill="#000"/></mask><mask id="dw-m2"><rect width="400" height="300" fill="#fff"/><circle cx="349" cy="49" r="17" fill="#000"/></mask></defs>
+    <rect class="bgfill" width="400" height="300" fill="url(#dw-sky)"/>
+    <ellipse class="bgfill" cx="200" cy="300" rx="230" ry="150" fill="url(#dw-sun)"/>
+    <g filter="url(#dw-cl)" fill="#FFFFFF"${C.night ? ' opacity=".22"' : ''}>
+      <g class="dcl c1" opacity=".75"><ellipse cx="70" cy="120" rx="70" ry="13"/><ellipse cx="105" cy="110" rx="38" ry="12"/></g>
+      <g class="dcl c2" opacity=".6"><ellipse cx="320" cy="170" rx="80" ry="12"/><ellipse cx="290" cy="162" rx="40" ry="11"/></g>
+      <g class="dcl c3" opacity=".55"><ellipse cx="190" cy="70" rx="60" ry="9"/></g>
+      <g class="dcl c1" opacity=".5"><ellipse cx="40" cy="225" rx="90" ry="14"/></g>
+      <g class="dcl c2" opacity=".5"><ellipse cx="370" cy="240" rx="80" ry="14"/></g></g>
+    ${C.night ? '<circle cx="338" cy="58" r="62" fill="url(#dw-mh)"/><circle cx="340" cy="55" r="19" fill="#FFF4E2" mask="url(#dw-m2)"/>' : '<circle cx="340" cy="55" r="16" fill="#FFFFFF" opacity=".85" mask="url(#dw-m)"/>'}
+    ${sp}</svg>`;
+}
+function dawnGreet() {
+  const nm = people().length ? peopleText() : '', d = Math.floor(parseYmd(today()) / 864e5) % 3;
+  if (d === 0 || new Date().getHours() < 5) return greeting();
+  if (!nm) return 'Thinking of you today';
+  return d === 1 ? 'Thinking of ' + nm + ' today' : 'Holding ' + nm + ' close';
+}
+function laurelRound(night) {
+  const cx = 100, cy = 100, r = 108, out = [], leaf = night ? 'rgb(20 30 50/.25)' : 'rgb(226 190 118/.22)';
+  const pt = d => [cx + r * Math.cos(d * Math.PI / 180), cy + r * Math.sin(d * Math.PI / 180)];
+  const branch = (a0, a1) => {
+    const steps = 9, pts = [];
+    for (let k = 0; k <= steps; k++) pts.push(pt(a0 + (a1 - a0) * k / steps));
+    out.push(`<path d="M${pts.map(p => p.map(f1).join(' ')).join(' L')}" fill="none" stroke="#D9B26A" stroke-width="1.3" stroke-linecap="round"/>`);
+    for (let k = 1; k <= steps; k++) {
+      const [x, y] = pts[k], [px, py] = pts[k - 1], tan = Math.atan2(y - py, x - px) * 180 / Math.PI, sz = 7 + 4 * (1 - k / steps);
+      [-1, 1].forEach(s => { const ang = tan + s * 42 + (a1 > a0 ? 0 : 180);
+        out.push(`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(ang)})"><path d="M0 0 C${f1(sz * .35)} ${f1(-sz * .45)} ${f1(sz * 1.2)} ${f1(-sz * .4)} ${f1(sz * 1.6)} 0 C${f1(sz * 1.2)} ${f1(sz * .4)} ${f1(sz * .35)} ${f1(sz * .45)} 0 0z" fill="${leaf}" stroke="#E2BE76" stroke-width="1"/><path d="M1 0 L${f1(sz * 1.4)} 0" stroke="#E2BE76" stroke-width=".7"/></g>`); });
+    }
+    const [ex, ey] = pts[steps]; out.push(`<circle cx="${f1(ex)}" cy="${f1(ey)}" r="1.6" fill="#E2BE76"/>`);
+  };
+  branch(162, 92); branch(18, 88);
+  return `<svg class="dlaurel" viewBox="-14 -14 228 228" aria-hidden="true">${out.join('')}</svg>`;
+}
+function dawnHome() {
+  const p = S.profile, name = plaqueName(), yrs = plaqueYears(), who = people().length ? peopleText() : '';
+  const bgMode = !p.homeBg ? 'sky' : (p.bgMode || 'both'), showBg = !!p.homeBg && bgMode !== 'sky';
+  const heart = w => `<svg width="${w}" height="${Math.round(w * .9)}" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21s-7-4.4-9.2-9A5.2 5.2 0 0 1 12 5.6 5.2 5.2 0 0 1 21.2 12C19 16.6 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
+  const chev = '<svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  const card = (href, k, ti, sub) => `<a href="${href}"><span class="di">${gIco(k)}</span><span class="dt"><b>${ti}</b><span>${sub}</span></span></a>`;
+  const cur = palKey(p.pal_);
+  const bgBtn = `<button type="button" class="bgpick" id="bgPick" aria-label="${p.homeBg ? 'Change or remove the background' : 'Choose a background photo or video'}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>Background</button>`;
+  const sw = `<div class="dsw" role="group" aria-label="Colours">${bgBtn}</div>`;
+  const bf = gardenLayer();
+  const motes = Array.from({length: 30}, (_, k) => `<i style="left:${(k * 37 + 11) % 96 + 2}%;bottom:${18 + (k * 23) % 50}%;animation-delay:-${(k * 1.3) % 14}s;animation-duration:${10 + (k * 3) % 9}s"></i>`).join('');
+  const C = dawnC();
+  return `<section class="dh${C.night ? ' night' : ''}" style="${C.night ? `--db1:${C.body[0]};--db2:${C.body[1]};` : ''}--sgl:rgb(255 246 230/.95);--sgm:rgb(252 224 200/.55);--dink:${C.ink};--dcap:${C.cap};--dib1:${C.ib[0]};--dib2:${C.ib[1]};--dic:${C.ic};--dw1:${C.wd[0]};--dw2:${C.wd[1]};--dhi:${C.hi}" aria-label="${esc(greeting())}">
+    <div class="dwin${showBg ? ' pic' : ''}">
+      ${showBg ? `<div class="hvbg">${p.homeBgKind === 'video' ? `<video class="bgvid" muted loop playsinline autoplay preload="auto" poster="${p.homeBg}"></video>` : `<img src="${p.homeBg}" alt="">`}</div>` : ''}
+      <div class="dskyw${showBg ? ' over' : ''}${bgMode === 'photo' ? ' only' : ''}">${dawnSky()}</div>${bf}
+      <p class="dhi">${esc(dawnGreet())}</p>
+    </div>
+    <div class="dloc">
+      <span class="dgc l">${candleArt(true, 24)}</span>
+      ${laurelRound(C.night)}<button type="button" class="dring" id="${p.framePhoto ? 'frameOpen' : 'frameAdd'}" aria-label="${p.framePhoto ? 'Your photo. Tap to change it' : 'Add a photo'}"><span class="dpic">${p.framePhoto
+        ? (p.frameKind === 'video' ? `<video class="fvid" muted loop playsinline autoplay preload="auto" poster="${p.framePhoto}" aria-label="${esc(p.frameCap || (who ? 'Video of ' + who : 'Your video'))}"></video>` : `<img src="${p.framePhoto}" alt="${esc(p.frameCap || (who ? 'Photo of ' + who : 'Your photo'))}">`)
+        : `<span class="dempty">${(name || '').trim() ? `<span class="dinit" aria-hidden="true">${esc([...name.trim()][0].toUpperCase())}</span>` : `<span class="dcand" aria-hidden="true">${candleArt(true, 40)}</span>`}</span><span class="dadd">${heart(12)}Add a photo</span>`}</span></button>
+      <span class="dgc r">${candleArt(true, 30)}</span>
+    </div>
+    <div class="dtext">
+      <div class="dnm">${esc(name || 'In loving memory')}</div>
+      ${yrs ? `<div class="dyr">${esc(yrs)}</div>` : ''}
+      <p class="dcap">${esc(p.frameCap || 'Loved beyond words, missed beyond measure, carried in every heartbeat.')}</p>
+      <div class="dsep" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="#D9B77A"/></svg><i></i></div>
+    </div>
+    <div class="dmotes" aria-hidden="true">${motes}</div>
+    <nav class="dgrid" aria-label="Places in Pérdida">
+      ${card('#memories', 'mem', 'Memories', 'Cherish them')}${card('#journal', 'pen', 'Letters', 'Write to them')}
+      ${card('#memories', 'cal', 'Special dates', 'Never forget')}${card('#help', 'help', 'Find help', 'You’re not alone')}
+      ${card('#guide', 'lotus', 'Grief guide', 'Comfort, hope')}${card('#stories', 'stories', 'Stories', 'Others like you')}
+    </nav>
+    <a class="dwide" href="#talk">${gIco('talk')}<span class="dt"><b>Talk it through</b><span>Kind replies, any hour</span></span>${chev}</a>
+    ${sw}
+    <input type="file" id="frameIn" accept="image/*,video/*" hidden><input type="file" id="bgIn" accept="image/*,video/*" hidden>
+  </section>`;
+}
+
+
 function sunHome() {
+  return dawnHome();
   const p = S.profile, name = plaqueName(), yrs = plaqueYears(), who = people().length ? peopleText() : '';
   const chev = '<svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
   const t = (href, k, ti, sub) => `<a href="${href}">${gIco(k)}<span class="t"><b>${ti}</b><span>${sub}</span></span>${chev}</a>`;
@@ -1345,26 +1702,32 @@ function pickBg(root) {
       try { const buf = await f.arrayBuffer(); await dropBgVideo(); await frameDB('readwrite', st => st.put({buf, type: f.type || 'video/quicktime'}, 'bg')); }
       catch (e) { kept = false; }
       if (!kept) { try { bgMem = URL.createObjectURL(f); bgUrl = bgMem; } catch (e) {} }
-      Object.assign(S.profile, {homeBg: poster || BLANK_POSTER, homeBgKind: 'video'}); saveProfile(); closeSheet(); renderHome(); window.scrollTo(0, 0);
+      Object.assign(S.profile, {homeBg: poster || BLANK_POSTER, homeBgKind: 'video', bgMode: S.profile.bgMode === 'sky' ? 'both' : (S.profile.bgMode || 'both')}); saveProfile(); closeSheet(); renderHome(); window.scrollTo(0, 0);
       toast(kept ? 'Background saved' : 'Background added. This phone couldn’t keep it after closing');
       return;
     }
-    try { const src = await shrink(f, 1400); await dropBgVideo(); Object.assign(S.profile, {homeBg: src, homeBgKind: 'photo'}); saveProfile(); closeSheet(); renderHome(); window.scrollTo(0, 0); toast('Background saved'); }
+    try { const src = await shrink(f, 1400); await dropBgVideo(); Object.assign(S.profile, {homeBg: src, homeBgKind: 'photo', bgMode: S.profile.bgMode === 'sky' ? 'both' : (S.profile.bgMode || 'both')}); saveProfile(); closeSheet(); renderHome(); window.scrollTo(0, 0); toast('Background saved'); }
     catch (e) { toast('That picture couldn’t be opened'); } };
   inp.click();
 }
 function bindBg(root) {
   const b = root.querySelector('#bgPick'); if (!b) return;
   b.onclick = () => {
-    if (!S.profile.homeBg) { pickBg(root); return; }
+    const has = !!S.profile.homeBg, cur = has ? (S.profile.bgMode || 'both') : 'sky';
     openSheet(`<div class="stack" style="gap:14px"><h2 class="h1" style="font-size:1.6rem">Background on Home</h2>
-      ${S.profile.homeBgKind === 'video' ? `<video id="bgPrev" muted loop playsinline autoplay poster="${S.profile.homeBg}" style="width:100%;border-radius:16px;background:#000"></video>` : `<img src="${S.profile.homeBg}" alt="" style="width:100%;border-radius:16px">`}
-      <button class="btn wide" type="button" id="bgChange">Choose a different photo or video</button>
-      <button class="btn ghost wide" type="button" id="bgOff">Use the sunrise instead</button>
+      ${has ? (S.profile.homeBgKind === 'video' ? `<video id="bgPrev" muted loop playsinline autoplay poster="${S.profile.homeBg}" style="width:100%;max-height:240px;object-fit:cover;border-radius:16px;background:#000"></video>` : `<img src="${S.profile.homeBg}" alt="" style="width:100%;max-height:240px;object-fit:cover;border-radius:16px">`) : ''}
+      <fieldset style="border:0;margin:0;padding:0"><legend style="font-weight:700;font-size:.92rem;margin-bottom:8px">Show on Home</legend><div class="chips bgm">${[['photo', 'My picture only'], ['both', 'My picture with the night sky'], ['sky', 'Night sky only']].map(([k, l]) => `<button type="button" class="chip" data-bgm="${k}" aria-pressed="${cur === k}">${l}</button>`).join('')}</div></fieldset>
+      <button class="btn wide" type="button" id="bgChange">${has ? 'Choose a different photo or video' : 'Choose a photo or video'}</button>
+      ${has ? '<button class="btn ghost wide" type="button" id="bgOff">Remove my picture</button>' : ''}
       <input type="file" id="bgIn" accept="image/*,video/*" hidden></div>`, sh => {
       const bp = sh.querySelector('#bgPrev'); if (bp) bgVideoUrl().then(u => { if (u) { bp.src = u; bp.play().catch(() => {}); } });
+      sh.querySelectorAll('[data-bgm]').forEach(x => x.onclick = () => {
+        const m = x.dataset.bgm; S.profile.bgMode = m; saveProfile();
+        sh.querySelectorAll('[data-bgm]').forEach(y => y.setAttribute('aria-pressed', y === x));
+        if (m !== 'sky' && !S.profile.homeBg) { pickBg(sh); return; }
+        renderHome(); toast('Saved'); });
       sh.querySelector('#bgChange').onclick = () => pickBg(sh);
-      sh.querySelector('#bgOff').onclick = async () => { await dropBgVideo(); S.profile.homeBg = ''; S.profile.homeBgKind = ''; saveProfile(); closeSheet(); renderHome(); toast('Back to the sunrise'); };
+      const off = sh.querySelector('#bgOff'); if (off) off.onclick = async () => { await dropBgVideo(); S.profile.homeBg = ''; S.profile.homeBgKind = ''; S.profile.bgMode = ''; saveProfile(); closeSheet(); renderHome(); toast('Back to the night sky'); };
     });
   };
 }
@@ -1500,7 +1863,7 @@ function renderHome() {
       <div class="chips">${MOODS.map(x => `<button class="chip" aria-pressed="${!!(ck && ck.mood===x.k)}" data-mood="${x.k}"><span class="dot" style="background:${MOODC[x.k]}"></span>${x.l}</button>`).join('')}</div>
       <div id="moodResp">${m ? moodResp(m) : ''}</div></section>
     ${peopleCard()}
-    <button class="item" id="ciOpen" style="flex-direction:row;align-items:center;gap:14px;text-align:left">${ico('breathe', 'var(--tealbg)', 'var(--teal)')}<span class="stack" style="gap:2px"><b>A daily check-in ${checkinsOn() ? '<span class="tag" style="color:var(--plum)">On</span>' : ''}</b><span class="sub">${checkinsOn() ? 'A quiet message ' + ciSummary(S.profile.checkins_) + '. Tap to change.' : 'Off. A quiet message at the times you choose, only if you’d like one.'}</span></span></button>
+    <button class="item" id="ciOpen" style="flex-direction:row;align-items:center;gap:14px;text-align:left">${ico('breathe', 'var(--tealbg)', 'var(--teal)')}<span class="stack" style="gap:2px"><b>A daily check-in ${checkinsOn() ? '<span class="tag" style="color:var(--plum)">On</span>' : ''}</b><span class="sub">${checkinsOn() ? trf('A quiet message {x}. Tap to change.', {x: ciSummary(S.profile.checkins_)}) : 'Off. A quiet message at the times you choose, only if you’d like one.'}</span></span></button>
     ${up ? `<div class="note"><b>${esc(up.label)}</b> is ${up.days===0?'today':up.days===1?'tomorrow':'in '+up.days+' days'}. ${esc(up.note || 'Go easy on yourself.')} <a href="#guide" data-article="dates">Ways through hard days</a></div>` : ''}
     ${simpleHome() ? `<section class="card stack" style="gap:10px"><b style="font-size:1.05rem">Just for now</b><p class="sub">For your first two weeks, this page stays quiet. Tap “Everything” at the top when you want more.</p><div class="grid2"><a class="btn ghost" href="#help">Find help</a><a class="btn ghost" href="#breathe">Take a breath</a></div></section>
     <section class="card stack" style="gap:10px;background:linear-gradient(150deg,var(--plumbg),var(--card) 75%)"><p class="tag">Words for today</p><p class="quote">${esc(note)}</p></section>
@@ -1768,8 +2131,8 @@ function renderGuide() {
 function openArticle(id) {
   const a = ARTICLES[id]; if (!a) return;
   openSheet(`<article class="stack"><span class="tag">${GUIDE.find(g => g.items.includes(a)).s}</span><h2 class="h1" style="font-size:1.6rem">${a.t}</h2><div class="prose">${a.b}</div>
-    ${a.chk ? `<button class="btn ghost" id="artTick">${(S.profile.done || {})[a.id] ? '✓ Done' : 'Mark as done: ' + a.chk}</button>` : ''}</article>`, b => {
-    const t = b.querySelector('#artTick'); if (t) t.onclick = () => { S.profile.done = {...(S.profile.done || {}), [a.id]: !(S.profile.done || {})[a.id]}; saveProfile(); t.textContent = S.profile.done[a.id] ? '✓ Done' : 'Mark as done: ' + a.chk; if (cur === 'guide') renderGuide(); };
+    ${a.chk ? `<button class="btn ghost" id="artTick">${(S.profile.done || {})[a.id] ? '✓ Done' : trf('Mark as done: {x}', {x: trk(a.chk)})}</button>` : ''}</article>`, b => {
+    const t = b.querySelector('#artTick'); if (t) t.onclick = () => { S.profile.done = {...(S.profile.done || {}), [a.id]: !(S.profile.done || {})[a.id]}; saveProfile(); t.textContent = S.profile.done[a.id] ? '✓ Done' : trf('Mark as done: {x}', {x: trk(a.chk)}); if (cur === 'guide') renderGuide(); };
   });
 }
 
@@ -1791,10 +2154,10 @@ function buildICS(items) {
       ev.push(...alarm(':PT0M', it.desc || it.title));
     } else if (tm) { const [y, m, d] = it.date.split('-').map(Number); const st = new Date(y, m - 1, d, tm[0], tm[1]);
       ev.push('DTSTART:' + f(st), 'DTEND:' + f(new Date(st.getTime() + 36e5)));
-      ev.push(...alarm(':-P1D', 'Tomorrow: ' + it.title), ...alarm(':-PT2H', 'In 2 hours: ' + it.title));
+      ev.push(...alarm(':-P1D', trf('Tomorrow: {x}', {x: it.title})), ...alarm(':-PT2H', trf('In 2 hours: {x}', {x: it.title})));
     } else { const d0 = parseYmd(it.date), d1 = new Date(d0); d1.setDate(d1.getDate() + 1);
       ev.push('DTSTART;VALUE=DATE:' + day(it.date), 'DTEND;VALUE=DATE:' + ymd(d1).replace(/-/g, ''), 'TRANSP:TRANSPARENT');
-      ev.push(...alarm(':-PT15H', 'Tomorrow: ' + it.title + '. Go easy on yourself.'), ...alarm(':PT9H', it.title + '. Thinking of you today.'));
+      ev.push(...alarm(':-PT15H', trf('Tomorrow: {x}. Go easy on yourself.', {x: it.title})), ...alarm(':PT9H', trf('{x}. Thinking of you today.', {x: it.title})));
     }
     if (it.yearly) ev.push('RRULE:FREQ=YEARLY');
     if (it.place) ev.push('LOCATION:' + esc2(it.place));
@@ -1968,7 +2331,7 @@ function confirmBtn(btn, title, fn, detail, yes) { const m = ASK_MORE[title] || 
 /* ---------- Remembrance page: the people you are remembering ---------- */
 function personDates(p) {
   const b = p.born ? nice(p.born) : '', d = p.died ? nice(p.died) : '';
-  return b && d ? b + ' to ' + d : d ? 'Died ' + d : b ? 'Born ' + b : '';
+  return b && d ? b + ' – ' + d : d ? 'Died ' + d : b ? 'Born ' + b : '';
 }
 function renderMemories() {
   const ps = people();
@@ -2072,8 +2435,8 @@ function allDates() {
 }
 function reminderItems() {
   const t = today(), items = [];
-  S.dates.forEach(d => items.push({uid: 'date-' + d.id, title: d.label, date: d.date, yearly: d.yearly !== false, desc: 'A date you saved in Pérdida.'}));
-  if (!S.profile.noMilestones) { const y = new Date().getFullYear(); milestones(y).concat(milestones(y + 1)).filter(m => m.date >= t).forEach(m => items.push({uid: m.id, title: m.label, date: m.date, desc: m.note})); }
+  S.dates.forEach(d => items.push({uid: 'date-' + d.id, title: d.label, date: d.date, yearly: d.yearly !== false, desc: trk('A date you saved in Pérdida.')}));
+  if (!S.profile.noMilestones) { const y = new Date().getFullYear(); milestones(y).concat(milestones(y + 1)).filter(m => m.date >= t).forEach(m => items.push({uid: m.id, title: trk(m.label), date: m.date, desc: trk(m.note)})); }
   return items;
 }
 
@@ -2128,7 +2491,7 @@ function renderJournal() {
   view.innerHTML = `<div class="stack">
     ${hero('journal', 'Your journal', 'Pages only you can read.')}
     <section class="card stack" style="gap:10px"><h2 class="h2">Your last fourteen days</h2>
-      <div role="img" aria-label="${checked.length ? 'Your check-ins over the last two weeks: ' + checked.map(x => x.d.toLocaleDateString(undefined,{day:'numeric',month:'short'}) + ', ' + x.m.l.toLowerCase()).join('; ') : 'No check-ins in the last two weeks'}" style="display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:84px">${days.map(x => `<button type="button" ${x.m ? `data-ckday="${x.id}"` : 'disabled'} aria-label="${x.d.toLocaleDateString(undefined,{day:'numeric',month:'long'})}${x.m ? ', ' + x.m.l : ', no check-in'}" style="border:0;padding:0;border-radius:6px;height:${x.m ? (H[x.m.k] || 50) : 10}%;background:${x.m ? shade(x.m.k) : 'var(--line)'};transition:height .6s ease"></button>`).join('')}</div>
+      <div role="img" aria-label="${checked.length ? trf('Your check-ins over the last two weeks: {x}', {x: checked.map(x => x.d.toLocaleDateString(KLOC(),{day:'numeric',month:'short'}) + ', ' + trk(x.m.l).toLowerCase()).join('; ')}) : trk('No check-ins in the last two weeks')}" style="display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:84px">${days.map(x => `<button type="button" ${x.m ? `data-ckday="${x.id}"` : 'disabled'} aria-label="${x.d.toLocaleDateString(KLOC(),{day:'numeric',month:'long'})}${x.m ? ', ' + trk(x.m.l) : ', ' + trk('no check-in')}" style="border:0;padding:0;border-radius:6px;height:${x.m ? (H[x.m.k] || 50) : 10}%;background:${x.m ? shade(x.m.k) : 'var(--line)'};transition:height .6s ease"></button>`).join('')}</div>
       <p class="sub">${checked.length ? 'Each bar is a day you checked in. Tap one to see or delete it. Grief goes up and down, and that’s normal.' : 'Use “How is your heart today?” on Home, and your days will show here.'}</p></section>
     <div class="grid2"><button class="btn" id="newNote">Start writing</button><button class="btn ghost" id="newLetter">Write a letter</button></div>
     <details class="card"><summary style="font-weight:700;cursor:pointer;min-height:28px">Not sure what to write?</summary><ul style="margin:10px 0 0;padding-left:1.2em;color:var(--soft);display:flex;flex-direction:column;gap:6px"><li>Right now, I miss…</li><li>Something I wish I could tell ${esc(themFor())}…</li><li>A memory that made me smile…</li><li>What I need right now is…</li><li>The hardest part of today was…</li><li>Something ${esc(themFor())} taught me…</li></ul></details>
@@ -2209,7 +2572,8 @@ function openSettings() {
     <button class="item" id="sFrame"><span class="tag">Photo on Home</span><b style="font-size:1.05rem">${S.profile.framePhoto ? 'Change or remove your photo' : 'Add a photo'}</b><span class="sub">A framed photo at the top of Home</span></button>
     <fieldset style="border:0;margin:0;padding:0"><legend style="font-weight:700;font-size:.92rem;margin-bottom:8px">Your age</legend><div class="chips">${[['adult','18 or over'],['teen','Under 18'],['unsaid','Rather not say']].map(([k, l]) => `<button class="chip" data-agep="${k}" aria-pressed="${(p.age || 'adult') === k}">${l}</button>`).join('')}</div></fieldset>
     ${countrySearch('sC', 'Country for help and support', p.country)}<select class="in" id="sC" hidden aria-hidden="true" tabindex="-1">${countryOptions(p.country)}</select>
-    <fieldset style="border:0;margin:0;padding:0"><legend style="font-weight:700;font-size:.92rem;margin-bottom:8px">Colours</legend>${palPicker(p.pal_ || 'navy')}</fieldset>
+    <fieldset style="border:0;margin:0;padding:0"><legend style="font-weight:700;font-size:.92rem;margin-bottom:8px">Language</legend>${langChips()}<button type="button" class="btn quiet" id="sLangPhone" style="margin-top:6px" ${langChosen() ? '' : 'hidden'}>Match my phone’s language</button></fieldset>
+    <fieldset style="border:0;margin:0;padding:0"><legend style="font-weight:700;font-size:.92rem;margin-bottom:8px">Colours</legend>${palPicker(p.pal_ || 'dawn')}</fieldset>
     <fieldset style="border:0;margin:0;padding:0"><legend style="font-weight:700;font-size:.92rem;margin-bottom:8px">Light or dark</legend><div class="chips">${[['auto','Follow my phone'],['light','Always light'],['dark','Always dark']].map(([k, l]) => `<button class="chip" data-look="${k}" aria-pressed="${(p.look || 'auto') === k}">${l}</button>`).join('')}</div></fieldset>
     <fieldset style="border:0;margin:0;padding:0"><legend style="font-weight:700;font-size:.92rem;margin-bottom:8px">Text size</legend><div class="chips">${[['s','Small'],['m','Normal'],['l','Large'],['xl','Largest']].map(([k,v]) => `<button class="chip" data-size="${k}" aria-pressed="${p.size===k}">${v}</button>`).join('')}</div></fieldset>
     <fieldset style="border:0;margin:0;padding:0"><legend style="font-weight:700;font-size:.92rem;margin-bottom:8px">Home page</legend><div class="chips">${[['simple','Quiet'],['all','Everything']].map(([k, l]) => `<button class="chip" data-hv="${k}" aria-pressed="${(k === 'simple') === simpleHome()}">${l}</button>`).join('')}</div></fieldset>
@@ -2249,6 +2613,7 @@ function openSettings() {
     b.querySelector('#sPeople').onclick = () => { closeSheet(); location.hash = '#memories'; route(); window.scrollTo(0, 0); };
     b.querySelector('#sFrame').onclick = () => { S.profile.frameOff = false; saveProfile(); openFrame(); };
     b.querySelector('#sPrivacy').onclick = () => openPrivacy();
+    { const lp = b.querySelector('#sLangPhone'); if (lp) lp.onclick = () => setLang(null); }
     const uh = b.querySelector('#sUnhide'); if (uh) uh.onclick = () => { S.profile.hideStories = []; S.profile.hideVideos = []; saveProfile(); toast('They’re back'); route(); openSettings(); };
     confirmBtn(b.querySelector('#sRestart'), 'Go back to the welcome screens?', () => { ob = freshOb(); S.profile.onboarded = false; saveProfile(); closeSheet(); route(); }, 'Your journal, letters, photos and memories are kept.', 'plain');
     confirmBtn(b.querySelector('#sWipe'), 'Delete everything and start fresh?', () => { VDB.wipe(); try { localStorage.removeItem(LK); Object.keys(localStorage).filter(k => k.startsWith('perdida.')).forEach(k => localStorage.removeItem(k)); } catch (e) {}
@@ -2288,10 +2653,10 @@ function renderFamily() {
   </div>`;
   const msg = () => {
     const s = (S.profile.helps || sel), ps = people(), nm = ps.filter(x => x.name).map(x => x.name);
-    const lines = HELPS.filter(([k]) => s.includes(k)).map(([, l]) => '• ' + (nm.length && l.startsWith('Say their name') ? (nm.length > 1 ? 'Say ' + joinNames(nm) + '’s names, and share your memories of them' : 'Say ' + nm[0] + '’s name, and share your memories of them') : l));
+    const lines = HELPS.filter(([k]) => s.includes(k)).map(([, l]) => '• ' + (nm.length && l.startsWith('Say their name') ? (nm.length > 1 ? trf('Say {n}’s names, and share your memories of them', {n: joinNames(nm)}) : trf('Say {n}’s name, and share your memories of them', {n: nm[0]})) : trk(l)));
     const note = (S.profile.helpNote || '').trim();
-    const who = ps.length ? ps.map(x => x.name ? (x.rel === 'private' ? x.name : myRel(x) + ', ' + x.name) : myRel(x)) : [];
-    return `Thank you for being there for me. ${who.length ? 'Losing ' + joinNames(who) + ' has been so hard' : 'This has been such a hard time'}, and I’m still finding my way.\n\nIt can be hard to know what to do, so here is what would help me most right now:\n${lines.join('\n')}${note ? '\n\n' + note : ''}\n\nThank you. It means more than you know.`;
+    const who = ps.length ? ps.map(x => x.name ? (x.rel === 'private' ? x.name : trk(myRel(x)) + ', ' + x.name) : trk(myRel(x))) : [];
+    return `${trk('Thank you for being there for me.')} ${who.length ? trf('Losing {w} has been so hard, and I’m still finding my way.', {w: joinNames(who)}) : trk('This has been such a hard time, and I’m still finding my way.')}\n\n${trk('It can be hard to know what to do, so here is what would help me most right now:')}\n${lines.join('\n')}${note ? '\n\n' + note : ''}\n\n${trk('Thank you. It means more than you know.')}`;
   };
   const draw = () => { $('#helpMsg').textContent = msg(); };
   view.querySelectorAll('[data-help]').forEach(b => b.onclick = () => { const k = b.dataset.help, cur = S.profile.helps || sel;
@@ -2401,7 +2766,7 @@ function renderPractical() {
    3) writing requests → ready-written drafts; 4) common feelings → written replies; 5) the Guide; 6) a kind, honest reply. */
 const CRISIS = /(kill(ing)? myself|end(ing)? (it all|my life|things|everything)|suicid|(don'?t|do not) want to (live|be alive|be here|wake up|exist)|want to die|wish i (was|were|had) died|wish i (was|were) dead|better off (dead|without me)|hurt(ing)? myself|harm(ing)? myself|self[- ]?harm|cut(ting)? myself|no (reason|point) (to|in) (live|living|going on)|can'?t go on|(join|be with) (him|her|them) (in heaven|again|soon)|take my (own )?life|overdose|end it\b|nothing (left )?to live for|(be|join) with (my )?(mum|mom|dad|mother|father|brother|sister|husband|wife|partner|son|daughter|nan|gran|grandma|grandad|friend) (again|soon|in heaven)|go to sleep (and|forever) (not|never) wake|disappear forever|no one would (care|notice|miss me)|everyone would be better off|(want to|rather) be dead|can(no|'?)t (do this|live like this|take (this|it)|cope|carry on) (any ?more|any longer)|can(no|'?)t (live|go on|carry on) without|can(no|'?)t carry on|cannot go on|(don'?t|do not|can'?t) see (the|any|a) point|(just )?want (it|this|everything) (all )?to (end|stop|be over)|(go|want to) (and )?be with (him|her|them)\b(?! (family|mum|mom|dad|parents|friends|kids|children|sister|brother|husband|wife|partner))|(don'?t|do not) feel safe|not safe (with|from) myself)/i;
 // Phones type a curly apostrophe (’). Make it straight first, so that no crisis words are missed.
-const isCrisis = t => CRISIS.test(String(t).replace(/[’‘ʼ`´]/g, "'"));
+const isCrisis = t => CRISIS.test(String(t).replace(/[’‘ʼ`´]/g, "'")) || CRISIS_W.test(plainForCrisis(t));
 const STARTERS = () => [
   ['I can’t sleep, and I miss ' + themFor(), 'I can’t sleep tonight, and I miss ' + (manyPeople() ? 'them' : callP(people()[0] || {rel:'other'})) + ' so much.'],
   ['Help me write a letter to ' + themFor(), 'Can you help me write a letter to ' + (manyPeople() ? 'someone I lost' : callP(people()[0] || {rel:'other'})) + '?'],
@@ -2435,7 +2800,10 @@ function guideFor(q) {
 }
 function crisisReply() {
   const c = C(), first = (young() && (c.young || [])[0]) || c.crisis[0];
-  return `Thank you for telling me. Your life matters, and you don’t have to face this by yourself. Are you safe at the moment?\n\nIf you might act on these thoughts, please call ${c.em} now. You can also talk to someone straight away${first && first.p ? `: ${first.n} on ${first.p}` : ''}.${young() ? ' It can also help to tell an adult you trust, right now.' : ''} I’m here, and I’ll keep listening.`;
+  return trk('Thank you for telling me. Your life matters, and you don’t have to face this by yourself. Are you safe at the moment?') + '\n\n' +
+    trf('If you might act on these thoughts, please call {em} now.', {em: trk(c.em)}) + ' ' +
+    (first && first.p ? trf('You can also talk to someone straight away: {n} on {p}.', {n: first.n, p: first.p}) : trk('You can also talk to someone straight away.')) +
+    (young() ? ' ' + trk('It can also help to tell an adult you trust, right now.') : '') + ' ' + trk('I’m here, and I’ll keep listening.');
 }
 function renderTalk() {
   const ps = people();
@@ -2479,7 +2847,7 @@ function saveChatToJournal() {
   if (!turns.some(t => t.role === 'assistant')) return;
   const body = turns.map(t => (t.role === 'user' ? 'You:\n' : 'The companion:\n') + t.content.trim()).join('\n\n');
   const old = chatEntry(), prev = old && S.entries.find(x => x.id === old);
-  const day = new Date(prev ? prev.at : Date.now()).toLocaleDateString(undefined, {day: 'numeric', month: 'long'});
+  const day = new Date(prev ? prev.at : Date.now()).toLocaleDateString(KLOC(), {day: 'numeric', month: 'long'});
   const id = old || uid();
   put('entries', {id, type: 'note', from: 'companion', title: prev ? prev.title : 'Conversation with the companion, ' + day, body, at: prev ? prev.at : Date.now()});
   try { localStorage.setItem(CHAT_ENTRY_KEY, id); } catch (e) {}
@@ -2596,6 +2964,50 @@ function reveal(live, text) {
   });
 }
 const isQuestion = t => /\?\s*$|^(what|how|why|when|where|who|which|can|could|should|is|are|do|does|will|would|am|did|have|has)\b/.test(t.trim());
+
+/* typed words in other languages, so the companion can find the right reply */
+const INTENT_W = {
+  es: [['^\\W*(hola|buenas|buenos dias|buenas tardes|buenas noches)\\W*$','hello'],['quien eres|que eres|eres (real|una persona|humano|un robot|una ia)','who are you'],['el tiempo que hace|que tiempo hace|clima|noticias','weather'],['culpa|culpable|deberia haber|si tan solo|ojala hubiera','if only'],['no puedo dormir|insomnio|no duermo|despiert[oa] toda la noche','can\'t sleep'],['echo de menos|extrano|le extrano|la extrano','i miss'],['rabia|enfadad|enojad|furios|injusto|por que a mi','angry'],['no siento nada|entumecid|no parece real|no puedo llorar','numb'],['alivio|aliviad','relief'],['me siento sol|soledad|nadie (me )?entiende|nadie le importa','lonely'],['navidad|cumpleanos|aniversario|dia de la madre|dia del padre','birthday'],['miedo|asustad|ansiedad|ansios|preocupad|panico','worried'],['es normal|me estoy volviendo loc','is this normal'],['triste|destrozad|vaci[oa]|fatal|llorando|agotad|cansad|no estoy bien','i feel sad']],
+  fr: [['^\\W*(bonjour|salut|bonsoir|coucou)\\W*$','hello'],['qui es-tu|qui etes-vous|tu es (un robot|une ia|reel|humain)|vous etes (un robot|une ia|reel|humain)','who are you'],['meteo|actualites','weather'],['culpab|ma faute|j.?aurais du|si seulement','if only'],['n.?arrive pas a dormir|insomnie|je ne dors pas','can\'t sleep'],['me manque|tu me manques','i miss'],['colere|furieu|injuste|pourquoi moi','angry'],['je ne ressens rien|engourdi|pas reel|n.?arrive pas a pleurer','numb'],['soulag','relief'],['seul|solitude|personne ne (me )?comprend','lonely'],['noel|anniversaire|fete des meres|fete des peres','birthday'],['peur|angoiss|anxi|inquiet|panique','worried'],['est-ce normal|c.?est normal|je deviens fou|je deviens folle','is this normal'],['triste|effondre|vide|epuise|fatigue|je pleure|ca ne va pas','i feel sad']],
+  pt: [['^\\W*(ola|oi|bom dia|boa tarde|boa noite)\\W*$','hello'],['quem e voce|quem es tu|voce e (real|um robo|uma ia|humano)','who are you'],['previsao do tempo|como esta o tempo|noticias','weather'],['culpa|culpad|devia ter|deveria ter|se ao menos|se eu tivesse','if only'],['nao consigo dormir|insonia|sem dormir','can\'t sleep'],['saudade|sinto falta','i miss'],['raiva|zangad|furios|injusto|por que eu','angry'],['nao sinto nada|dormente|nao parece real|nao consigo chorar','numb'],['alivio|aliviad','relief'],['sozinh|solidao|ninguem (me )?entende','lonely'],['natal|aniversario|dia das maes|dia dos pais','birthday'],['medo|assustad|ansiedade|ansios|preocupad|panico','worried'],['e normal|ficando louc|a ficar louc','is this normal'],['triste|destruid|vazi[oa]|exaust|cansad|chorando|a chorar|nao estou bem','i feel sad']],
+  ar: [['^\\W*(مرحبا|السلام عليكم|أهلا|اهلا)\\W*$','hello'],['من أنت|من انت|هل أنت (حقيقي|إنسان|روبوت)','who are you'],['الطقس|الأخبار|الاخبار','weather'],['ذنب|خطئي|كان يجب|لو أنني|ليتني','if only'],['لا أستطيع النوم|لا استطيع النوم|أرق|لا أنام','can\'t sleep'],['أفتقد|افتقد|اشتقت|أشتاق','i miss'],['غاضب|غضب|ظلم|لماذا أنا','angry'],['لا أشعر بشيء|خدر|غير حقيقي|لا أستطيع البكاء','numb'],['ارتياح|مرتاح','relief'],['وحيد|وحدة|لا أحد يفهم','lonely'],['عيد|ذكرى|رمضان','birthday'],['خائف|خوف|قلق|ذعر','worried'],['هل هذا طبيعي|طبيعي أن','is this normal'],['حزين|حزن|محطم|فارغ|متعب|أبكي|لست بخير','i feel sad']],
+  ig: [['^\\W*(ndewo|nnoo|kedu)\\W*$','hello'],['onye ka i bu|i bu mmadu','who are you'],['ihu igwe|akuko uwa','weather'],['uta m|ikpe omuma|o buru naani|m kwesiri','if only'],['enweghi m ike ihi ura|anaghi m ehi ura|ura anaghi','can\'t sleep'],['na-agu m|na-atu m anya|atu uche|aguu .* na agu m','i miss'],['iwe','angry'],['enweghi m mmetuta|o yighi ka eziokwu','numb'],['owu omuma|naani m no|o dighi onye ghotara','lonely'],['ekeresimesi|ubochi omumu|ncheta','birthday'],['egwu|ujo|nchegbu','worried'],['o bu ihe nkiti','is this normal'],['mwute|obi m gbawara|ike agwula m|ana m ebe akwa','i feel sad']],
+  yo: [['^\\W*(bawo|e ku|pele)\\W*$','hello'],['ta ni o|se eniyan ni o','who are you'],['oju ojo|iroyin','weather'],['ebi mi|iba se pe|o ye ki n ti','if only'],['n ko le sun|oorun ko kun mi|aisun','can\'t sleep'],['aaro .* n so mi|mo saaro|mo n saaro','i miss'],['ibinu|inu n bi mi|mo binu','angry'],['n ko ni imolara|ko da bi otito','numb'],['idawa|mo da wa|ko si eni to ye','lonely'],['keresimesi|ojo ibi|ojo iranti','birthday'],['eru|iberu|aniyan|idaamu','worried'],['se eyi wopo|se o wopo','is this normal'],['ibanuje|mo banuje|o re mi|mo n sunkun|ara mi ko ya','i feel sad']],
+  it: [['^\\W*(ciao|salve|buongiorno|buonasera|buonanotte)\\W*$','hello'],['chi sei|cosa sei|sei (reale|una persona|umano|un robot|un.?ia)','who are you'],['che tempo fa|meteo|notizie','weather'],['colpa|avrei dovuto|se solo|se avessi','if only'],['non riesco a dormire|insonnia|non dormo|svegli[oa] tutta la notte','can\'t sleep'],['mi manca|mi manchi|mi mancano|sento la (sua|tua) mancanza','i miss'],['rabbia|arrabbiat|furios|ingiusto|perche proprio','angry'],['non sento niente|non provo niente|intorpidit|non sembra vero|non riesco a piangere','numb'],['sollievo|sollevat','relief'],['sol[oa]|solitudine|nessuno (mi )?capisce','lonely'],['natale|compleanno|festa della mamma|festa del papa','birthday'],['paura|ansia|ansios|preoccupat|panico','worried'],['e normale|sto impazzendo','is this normal'],['triste|distrutt|vuot[oa]|esaust|stanc|piango|non sto bene','i feel sad']],
+  ha: [['^\\W*(sannu|barka|ina kwana|salam)\\W*$','hello'],['wane ne kai|kai mutum ne','who are you'],['yanayi|labarai','weather'],['laifi|da a ce|ya kamata na','if only'],['ba zan iya barci|ban yi barci|rashin barci','can\'t sleep'],['ina kewar|kewa','i miss'],['fushi|haushi|rashin adalci','angry'],['ba na jin komai','numb'],['kadaici|ni kadai|babu wanda ya gane','lonely'],['kirsimeti|ranar haihuwa|ranar tunawa|sallah','birthday'],['tsoro|damuwa|firgici','worried'],['al.?ada ne','is this normal'],['bakin ciki|na gaji|ina kuka|ba lafiya','i feel sad']]
+};
+// Recognise a few everyday grief expressions in the selected language without rewriting user text.
+function localCareIntent(text) {
+  const f = fold(text).replace(/[ƙɗɓ]/g, x => ({'ƙ':'k','ɗ':'d','ɓ':'b'})[x])
+    .replace(/[-–]/g,' ').replace(/[.!?,]+$/,'').trim().replace(/\s+/g,' ');
+  const l = KL();
+  const terms = {
+    ig: [
+      [/^(a ?na m atu uche gi|anam atu uche gi|ana m atu uche gi|a na m atu uche nwa m|o na agu m aguu ihu gi|o na agu m aguu ihu nwa m|aguu nwa m na agu m|aguu gi na agu m)$/,'i miss'],
+      [/^(ura anaghi atu m|ura anaghi abia m|enweghi m ike ihi ura|anaghi m ehi ura)$/,"can’t sleep"],
+      [/^(ndewo|nnoo|kedu)$/,'hello']
+    ],
+    ha: [
+      [/^(ina kewar(ku|ka|ki|sa|ta| jaririna| jaririnmu)|ina kewarka|ina kewarki)$/,'i miss'],
+      [/^(ba na iya barci|ba zan iya barci ba|ban iya barci ba)$/,"can’t sleep"],
+      [/^(sannu|barka|ina kwana|salam)$/,'hello']
+    ],
+    yo: [
+      [/^(mo (n )?saaro (re|omo mi|omo wa)|aaro re n so mi|aaro omo mi n so mi)$/,'i miss'],
+      [/^(n ko le sun|mi o le sun|oorun ko kun mi)$/,"can’t sleep"],
+      [/^(bawo|pele|e pele|e kaaro|eka aro|e kaale)$/,'hello']
+    ]
+  };
+  for (const [re, en] of terms[l] || []) if (re.test(f)) return en.replace('can’t', "can't");
+  return text;
+}
+function intentText(t) {
+  const local = localCareIntent(t); if (local !== t) return local;
+  const L = INTENT_W[KL()]; if (!L) return t;
+  const a = String(t).toLowerCase(), f = fold(t).replace(/ƙ/g, 'k').replace(/ɗ/g, 'd').replace(/ɓ/g, 'b');
+  for (const [src, en] of L) { const re = new RegExp(src); if (re.test(a) || re.test(f)) return en; }
+  return t;
+}
 function careFor(text, said) {
   const t = text.toLowerCase().replace(/[’‘]/g, "'"), words = t.split(/\s+/).filter(Boolean).length;
   const p = whoFromText(t), them = p ? callP(p) : (manyPeople() ? 'them' : 'them'), nm = p ? callP(p) : 'them';
@@ -2690,12 +3102,12 @@ async function sendChat() {
   aiBusy = true;
   const show = async (out, read, go) => {
     const live = {role: 'assistant', content: '', pending: true}; if (read) live.read = read; if (go) live.go = go;
-    chat.push(live); drawChat(); scrollChat(); await new Promise(r => setTimeout(r, 450)); await reveal(live, out); delete live.pending; aiBusy = null; saveChat(); renderTalk(); scrollChat();
+    chat.push(live); drawChat(); scrollChat(); await new Promise(r => setTimeout(r, 450)); await reveal(live, trk(out)); delete live.pending; aiBusy = null; saveChat(); renderTalk(); scrollChat();
   };
   const pt = text.replace(/[’‘]/g, "'");
   if (CLOSING.test(pt.trim())) return show(pickNew(CLOSE_REPLIES, said));
   const d = draftFor(text); if (d) return show(d.text, d.read, d.go);
-  const c = careFor(text, said); if (c) return show(c.text, c.read, c.go);
+  const c = careFor(intentText(text), said); if (c) return show(c.text, c.read, c.go);
   const ga = guideAnswer(text); if (ga && !said.includes(norm(ga.text))) return show(ga.text, ga.read, ga.go);
   const gr = guidedReply(text, said); return show(gr.text, gr.read, gr.go);
 }
@@ -2881,7 +3293,7 @@ function openNewVideo(file) {
   let mood = '';
   openSheet(`<form class="stack" id="nvF"><h2 class="h1" style="font-size:1.6rem">Save your video</h2>
     <video src="${url}" controls playsinline preload="metadata" style="width:100%;max-height:52vh;border-radius:16px;background:#000"></video>
-    <label class="f">A title (optional)<input class="in" id="nvT" placeholder="${esc(new Date().toLocaleDateString(undefined, {day: 'numeric', month: 'long'}))}"></label>
+    <label class="f">A title (optional)<input class="in" id="nvT" placeholder="${esc(new Date().toLocaleDateString(KLOC(), {day: 'numeric', month: 'long'}))}"></label>
     <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;font-size:.92rem;margin-bottom:8px">How were you feeling? (optional)</legend><div class="chips">${MOODS.map(x => `<button type="button" class="chip" data-nvm="${x.k}" aria-pressed="false"><span class="dot" style="background:${MOODC[x.k]}"></span>${x.l}</button>`).join('')}</div></fieldset>
     <label class="f">A note to go with it (optional)<textarea class="in" id="nvN" style="min-height:80px"></textarea></label>
     <button class="btn wide" type="submit" id="nvSave">Keep this video</button><button class="btn quiet" type="button" data-act="close">Cancel</button></form>`, b => {
@@ -2955,7 +3367,7 @@ const CHECK_WORDS = {
       'Night. Thinking of you, and wishing you some rest.']
 };
 const UNSAFE_NOTE = /(die|dead|death|kill|suicid|fault|reason|at least|move on|replace|god’?s plan|stronger|blame)/i;
-function fill(t) { return t.replace(/\{who\}/g, peopleText('the person you love')); }
+function fill(t) { return trk(t).replace(/\{who\}/g, peopleText(trk('the person you love'))); }
 function checkinPlan(days) {
   const c = S.profile.checkins_ || {}, out = [], t0 = parseYmd(today());
   const recent = S.checkins.slice().sort((a, b) => b.id.localeCompare(a.id))[0];
@@ -2969,8 +3381,8 @@ function checkinPlan(days) {
       if (d === 0) { const [h, mi] = time.split(':').map(Number); const now = new Date(); if (now.getHours() * 60 + now.getMinutes() >= h * 60 + mi) return; }
       if (c.pausedUntil && ds <= c.pausedUntil) return;
       let body;
-      if (hard[ds] && k === 'm') body = `Today is ${hard[ds].label}. Be extra gentle with yourself.`;
-      else if (struggling && d === 0 && k === 'e') body = 'You told Pérdida things have been really hard. How are you now? Help is only a tap away.';
+      if (hard[ds] && k === 'm') body = trf('Today is {x}. Be extra gentle with yourself.', {x: trk(hard[ds].label)});
+      else if (struggling && d === 0 && k === 'e') body = trk('You told Pérdida things have been really hard. How are you now? Help is only a tap away.');
       else { const pool = CHECK_WORDS[k]; body = fill(pool[(seed + si * 3) % pool.length]); }
       out.push({id: 'ci-' + ds + '-' + k, date: ds, time, title: 'Pérdida', body});
     });
@@ -2978,7 +3390,18 @@ function checkinPlan(days) {
   return out;
 }
 function ciChosen(c) { return SLOTS.filter(([k]) => slotOn(c, k)).map(([k]) => k).join(''); }
-function ciSummary(c) { const l = SLOTS.filter(([k]) => slotOn(c, k)).map(([, l]) => l.toLowerCase()); return l.length ? 'each ' + (l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l[l.length - 1] : l[0]) : ''; }
+// Chosen check-in times as words that fit "each …" in the chosen language.
+const CI_WORDS = {es:{m:'mañana',a:'tarde',e:'noche',n:'hora de dormir'}, fr:{m:'matin',a:'après-midi',e:'soir',n:'nuit'}, pt:{m:'manhã',a:'tarde',e:'noite',n:'hora de dormir'},
+  de:{m:'morgens',a:'nachmittags',e:'abends',n:'nachts',each:'täglich {x}'}, ar:{m:'صباح',a:'بعد ظهر',e:'مساء',n:'ليلة',tight:true}};
+function ciList(keys) {
+  const L = KL(), w = CI_WORDS[L] || {};
+  const l = keys.map(([k, l]) => L === 'en' ? l.toLowerCase() : (w[k] || trk(l).toLowerCase()));
+  if (!l.length) return '';
+  const and = trk('and'), x = l.length === 1 ? l[0] : w.tight ? l.slice(0, -1).join('، ') + ' ' + and + l[l.length - 1] : l.slice(0, -1).join(', ') + ' ' + and + ' ' + l[l.length - 1];
+  return w.each ? w.each.replace('{x}', x) : trf('each {x}', {x});
+}
+const capFirst = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+function ciSummary(c) { return ciList(SLOTS.filter(([k]) => slotOn(c, k))); }
 function checkinsOn() { return !!(S.profile.checkins_ && S.profile.checkins_.on); }
 function syncCheckins() {
   try { const h = window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.perdida; if (!h) return;
@@ -2991,10 +3414,10 @@ function checkinItemsForCalendar() {
 }
 function checkinCard() {
   const c = S.profile.checkins_ || {}, on = checkinsOn();
-  return `<section class="card stack" style="gap:12px" id="ciCard"><div class="row" style="justify-content:space-between;gap:10px"><span class="stack" style="gap:2px"><b style="font-size:1.05rem">Daily check-ins</b><span class="sub">${on && ciSummary(c) ? 'A quiet message ' + ciSummary(c) + ', asking how you are.' : 'Off. Pérdida never sends anything unless you ask it to.'}</span></span>
+  return `<section class="card stack" style="gap:12px" id="ciCard"><div class="row" style="justify-content:space-between;gap:10px"><span class="stack" style="gap:2px"><b style="font-size:1.05rem">Daily check-ins</b><span class="sub">${on && ciSummary(c) ? trf('A quiet message {x}, asking how you are.', {x: ciSummary(c)}) : 'Off. Pérdida never sends anything unless you ask it to.'}</span></span>
     <label style="flex:none;display:flex;align-items:center;gap:8px;font-weight:700"><input type="checkbox" id="ciOn" ${on ? 'checked' : ''} style="width:26px;height:26px">On</label></div>
     <div class="chips" role="group" aria-label="When would you like them? Choose as many as you like">${SLOTS.map(([k, l]) => `<button class="chip" data-cislot="${k}" aria-pressed="${on && slotOn(c, k)}">${l}</button>`).join('')}</div>
-    ${on ? `<div class="stack" style="gap:8px">${SLOTS.filter(([k]) => slotOn(c, k)).map(([k, l, def]) => `<label class="row" style="justify-content:space-between;gap:10px;background:var(--bg);border-radius:14px;padding:8px 12px;font-weight:700">${l} time<input class="in" type="time" data-cit="${k}" value="${esc((c[k] || {}).time || def)}" style="width:auto;padding:8px 10px"></label>`).join('')}</div>
+    ${on ? `<div class="stack" style="gap:8px">${SLOTS.filter(([k]) => slotOn(c, k)).map(([k, l, def]) => `<label class="row" style="justify-content:space-between;gap:10px;background:var(--bg);border-radius:14px;padding:8px 12px;font-weight:700">${l}<input class="in" type="time" data-cit="${k}" value="${esc((c[k] || {}).time || def)}" style="width:auto;padding:8px 10px"></label>`).join('')}</div>
       ${!NATIVE ? '' : c.pausedUntil && c.pausedUntil >= today() ? `<p class="sub">Paused until the end of ${c.pausedUntil === today() ? 'today' : nice(c.pausedUntil)}. <button class="btn quiet" id="ciResume" style="min-height:0;padding:2px 4px">Resume now</button></p>` : `<button class="btn ghost" id="ciPause">Skip today</button>`}
       ${NATIVE ? `<p class="sub">Different words each day. Switch them off here whenever you like.</p>` : `<p class="sub">Pérdida can add these to your phone’s calendar, so your phone reminds you even when Pérdida is closed.</p><button class="btn" id="ciCal">Add check-ins to my calendar</button>`}` : `<p class="sub">Tap the times you’d like: morning, afternoon, evening, night, or any mix. Nothing is sent at any other time.</p>`}
   </section>`;

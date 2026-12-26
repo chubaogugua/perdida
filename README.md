@@ -26,6 +26,7 @@ One HTML file with plain CSS and JavaScript, and no outside libraries. It instal
 | File | What it does |
 | --- | --- |
 | `index.html` | The whole app |
+| `i18n-core.js`, `lang/` | Languages: Igbo, Yorùbá, Hausa, Spanish, French, Portuguese, Dutch, German, Italian and Arabic |
 | `stories.json`, `videos.json` | Stories and videos approved for the app (none yet) |
 | `sw.js`, `manifest.webmanifest` | Offline use and installing |
 | `privacy.html`, `support.html` | Privacy policy and support page |

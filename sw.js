@@ -1,5 +1,5 @@
-const CACHE = 'perdida-v2';
-const FILES = ['./', './index.html', './manifest.webmanifest', './privacy.html', './support.html', './stories.json', './videos.json',
+const CACHE = 'perdida-v3';
+const FILES = ['./', './index.html', './i18n-core.js', './manifest.webmanifest', './privacy.html', './support.html', './stories.json', './videos.json',
   './fonts/fraunces-latin-opsz-normal.woff2', './fonts/fraunces-latin-ext-opsz-normal.woff2', './fonts/manrope-latin-wght-normal.woff2', './fonts/manrope-latin-ext-wght-normal.woff2',
   './rest.webp', './fonts/great-vibes-latin-400-normal.woff2', './fonts/great-vibes-latin-ext-400-normal.woff2', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
